@@ -1,6 +1,14 @@
 {
-  "updated_utc": "2026-11-28T16:20:17.026027+00:00",
+  "updated_utc": "2026-11-29T15:29:26.957420+00:00",
   "items": [
+    {
+      "id": "a7656023284a",
+      "title": "ANS-333 AMSAT News Service Weekly Bulletins",
+      "summary": "AMSAT News Service ANS-333November 29, 2026 In this edition: * IARU Approves Seven New Satellites* Chinese Rocket Lands in Minnesota Cornfield* Communications Glitch Mars Voyager 1 Celebration* AmsatDroid is Now on Google Play* Robot Successfully Builds in Space* Changes to AMSAT TLE Distribution for Nov. 27, 2026* ARISS News* AMSAT Ambassador Activities* Satellite Shorts from ... Read more",
+      "date": "2026-11-29",
+      "url": "https://www.amsat.org/ans-333-amsat-news-service-weekly-bulletins/",
+      "source": "AMSAT"
+    },
     {
       "id": "75dcdcc8912f",
       "title": "ANS-326 AMSAT News Service Weekly Bulletins",
@@ -71,14 +79,6 @@
       "summary": "AMSAT News Service ANS-270September 27, 2026 In this edition: ARISS SSTV Series 33 to Feature Student Education Images October 2-6 UNNE-1B Coordinated as Transporter-18 Prepares to Loft New Amateur Payloads AMSAT-DL&#8217;s ERMINAZ-2 PocketQube Trio Set for October 1 Launch on Transporter-18 OrbitDeck for iOS Brings Full-Featured Satellite Tracking to iPhone and iPad Recent IARU Amateur ... Read more",
       "date": "2026-09-27",
       "url": "https://www.amsat.org/ans-270-amsat-news-service-weekly-bulletins/",
-      "source": "AMSAT"
-    },
-    {
-      "id": "ffe8c4d6cb37",
-      "title": "ANS-263 AMSAT News Service Weekly Bulletins",
-      "summary": "AMSAT News Service ANS-263September 20, 2026 In this edition: * AMSAT Board of Directors Election Results* Call for Presentations: 44th AMSAT Space Symposium* AO-7 Again Captures Attention* Binar-567 CubeSat Trio Prepared for Launch * LEO.space Free Platform for Tracking Satellites* NASA’s Moon Orbiter Spots ‘Once-in-Century’ Crater * Changes to AMSAT TLE Distribution for Sept. 18, 2026* Three ... Read more",
-      "date": "2026-09-20",
-      "url": "https://www.amsat.org/ans-228-amsat-news-service-weekly-bulletins-2/",
       "source": "AMSAT"
     },
     {
