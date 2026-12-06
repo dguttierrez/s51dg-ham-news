@@ -1,6 +1,14 @@
 {
-  "updated_utc": "2026-12-05T16:30:01.676754+00:00",
+  "updated_utc": "2026-12-06T15:36:26.447984+00:00",
   "items": [
+    {
+      "id": "8010e7fdc2c6",
+      "title": "ANS-340 AMSAT News Service Weekly Bulletins",
+      "summary": "AMSAT News Service ANS-340December 6, 2026 In this edition: SO-131 Repeater Passes Three Weeks on the Air as AMSAT-EA Sets Digital Wednesday Schedule CatSat Says Farewell as University of Arizona CubeSat Reenters OrbitDeck 1.1 for iOS Adds CW and Packet Decoding, Automatic Satellite Switching, and Awards Tracking ARISS-USA Completes &#8220;Worked All States from Space,&#8221; Names ... Read more",
+      "date": "2026-12-06",
+      "url": "https://www.amsat.org/ans-340-amsat-news-service-weekly-bulletins/",
+      "source": "AMSAT"
+    },
     {
       "id": "a7656023284a",
       "title": "ANS-333 AMSAT News Service Weekly Bulletins",
@@ -71,14 +79,6 @@
       "summary": "October 4, 2026 In this edition: The AMSAT(R) News Service bulletins are a free, weekly news and information service of AMSAT, the Radio Amateur Satellite Corporation. ANS publishes news related to Amateur Radio in Space including reports on the activities of a worldwide group of Amateur Radio operators who share an active interest in designing, ... Read more",
       "date": "2026-10-04",
       "url": "https://www.amsat.org/ans-277-amsat-news-service-weekly-bulletins/",
-      "source": "AMSAT"
-    },
-    {
-      "id": "5dba573f68eb",
-      "title": "ANS-270 AMSAT News Service Weekly Bulletins",
-      "summary": "AMSAT News Service ANS-270September 27, 2026 In this edition: ARISS SSTV Series 33 to Feature Student Education Images October 2-6 UNNE-1B Coordinated as Transporter-18 Prepares to Loft New Amateur Payloads AMSAT-DL&#8217;s ERMINAZ-2 PocketQube Trio Set for October 1 Launch on Transporter-18 OrbitDeck for iOS Brings Full-Featured Satellite Tracking to iPhone and iPad Recent IARU Amateur ... Read more",
-      "date": "2026-09-27",
-      "url": "https://www.amsat.org/ans-270-amsat-news-service-weekly-bulletins/",
       "source": "AMSAT"
     },
     {
