@@ -1,6 +1,14 @@
 {
-  "updated_utc": "2026-12-12T23:17:55.420483+00:00",
+  "updated_utc": "2026-12-13T21:26:05.169756+00:00",
   "items": [
+    {
+      "id": "087b423cf86e",
+      "title": "ANS-347 AMSAT News Service Weekly Bulletins",
+      "summary": "AMSAT News Service ANS-347December 13, 2026 In this edition: AMSAT Files Reply Comments in FCC Direct-to-Device Proceeding Hams Help Track Artemis II Moon Mission Connecting with the Dallas AMSAT Weekly Net 13 Colonies Special Event Seeks Satellite Operations Coordinator NASA Launches CubeSats to Test Communications, Build Experience KissTool 4.3 Adds SSDV Image Merging and Codec2 ... Read more",
+      "date": "2026-12-13",
+      "url": "https://www.amsat.org/ans-347-amsat-news-service-weekly-bulletins/",
+      "source": "AMSAT"
+    },
     {
       "id": "8010e7fdc2c6",
       "title": "ANS-340 AMSAT News Service Weekly Bulletins",
@@ -71,14 +79,6 @@
       "summary": "AMSAT News Service ANS-284 October 11, 2026 In this edition: * AMSAT Board of Directors Re-Elects Senior Officers for 2027 * AMSAT Organizations Launch Six Satellites on Transporter-18 * KENSAT Showcases Individual-Built Amateur Radio CubeSat * Google’s Project Suncatcher Begins Testing AI Computing in Orbit * Blue Origin Unveils 65-Foot Solar Power Tower for Lunar ... Read more",
       "date": "2026-10-11",
       "url": "https://www.amsat.org/ans-284-amsat-news-service-weekly-bulletins/",
-      "source": "AMSAT"
-    },
-    {
-      "id": "a93654be7da9",
-      "title": "ANS-277 AMSAT News Service Weekly Bulletins",
-      "summary": "October 4, 2026 In this edition: T-4 Days Until Jacksonville Gathering 44th AMSAT Space Symposium &#38; Annual General Meeting Schedule ERMINAZ-2 Satellites in Orbit HADES-L and UNNE-1B will Launch in October AO-73 Mode Change Volunteer with ARDC in 2027! VUCC &#38; DXCC Satellite Standing October 2026 FCC and HHS Initiate New Proceedings on RF Exposure ... Read more",
-      "date": "2026-10-04",
-      "url": "https://www.amsat.org/ans-277-amsat-news-service-weekly-bulletins/",
       "source": "AMSAT"
     },
     {
