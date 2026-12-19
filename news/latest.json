@@ -1,6 +1,86 @@
 {
-  "updated_utc": "2026-12-18T12:37:43.004327+00:00",
+  "updated_utc": "2026-12-19T11:57:49.711207+00:00",
   "items": [
+    {
+      "id": "9f3e7a680bad",
+      "title": "GB2RS News Script for 20 December 2026",
+      "summary": "Tap or click the link below to download this week’s news script News script for 20 December 2026 (MS Word document)",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/gb2rs-news-scripts/2026/12/18/gb2rs-news-script-for-20-december-2026/",
+      "source": "RSGB"
+    },
+    {
+      "id": "9168b4874875",
+      "title": "RSGB announces full return of service for Spectrum NoVs to website",
+      "summary": "The service for Spectrum Notice of Variations is now fully back on the RSGB website for radio amateurs to use. This offers additional spectrum for Full Licence holders in the 71 and 146MHz VHF bands, and the 2.3 and 275 GHz Microwave bands. In order to maintain availability, the RSGB welcomes reports of experimentation in [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/headlines/2026/12/18/rsgb-announces-full-return-of-service-for-spectrum-novs-to-website/",
+      "source": "RSGB"
+    },
+    {
+      "id": "c3c55d90861a",
+      "title": "RSGB HQ Christmas closure dates",
+      "summary": "RSGB HQ will close at 2pm on Thursday 24 December 2026 for the Christmas holidays and open again for business as usual at 8.30am on Monday 4 January 2027. In the meantime, if you need information about amateur radio, exams or RadCom you’ll find lots of information using our website. Click on the following links [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/headlines/2026/12/18/rsgb-hq-christmas-closure-dates-2/",
+      "source": "RSGB"
+    },
+    {
+      "id": "8f472d1124eb",
+      "title": "Learn how AI can help your amateur radio projects",
+      "summary": "Do you want to understand more about how Artificial Intelligence can help you with your amateur radio projects? In the January 2027 edition of RadCom, Stewart Bryant, G3YSX explores how AI is beginning to change the way radio amateurs design equipment, develop software, analyse signals and operate their stations. He does this within the context [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/headlines/2026/12/18/learn-how-ai-can-help-your-amateur-radio-projects/",
+      "source": "RSGB"
+    },
+    {
+      "id": "433aac91c7cc",
+      "title": "Also in GB2RS this week…",
+      "summary": "There have recently been two changes to the allocation of RSGB QSL Bureau sub-managers. Lindsay, GI3KME, has handed over responsibility for the G3GAA–LZZ sub-group to Paul, G4RRA, who already manages the G3AAA–FZZ sub-group. Lindsay will continue to manage the service for Northern Ireland members, together with the G1 and G2 callsign series. Following the retirement [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/headlines/2026/12/18/also-in-gb2rs-this-week-550/",
+      "source": "RSGB"
+    },
+    {
+      "id": "16479ce41ac8",
+      "title": "Rallies and Events News – 20 December 2026",
+      "summary": "On Sunday, 10 January, the Sparkford Radio Rally will take place at Davis Hall, West Camel, near Yeovil, Somerset, BA22 7QX. The doors will be open for traders from 7.30am and to the public from 9.30am. Admission costs £2 and refreshments will be available on site. For more information, contact Luke on 07870 168 197 [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/rallies-and-events/2026/12/18/rallies-and-events-news-20-december-2026/",
+      "source": "RSGB"
+    },
+    {
+      "id": "ceee3fb63bd5",
+      "title": "Special Events News – 20 December 2026",
+      "summary": "The DARC Special Event Team is active as DG125WH until Thursday, 31 December to mark the 125th anniversary of the birth of Werner Heisenberg. A pioneer of quantum mechanics and best known for formulating the Uncertainty Principle, Heisenberg was awarded the Nobel Prize in Physics in 1933. Look for activity on the HF bands using [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/special-events/2026/12/18/special-events-news-20-december-2026/",
+      "source": "RSGB"
+    },
+    {
+      "id": "e3f083d03b9c",
+      "title": "DX News – 20 December 2026",
+      "summary": "Dylan, MM7DST is active as VP8TAB from RAF Mount Pleasant, on the Falkland Islands, SA-002, until 6 January. He is operating using FT8 and SSB on the 40 to 10m bands. QSL directly to Dylan&#8217;s home call. Gerard, F2JD is active as HR5/F2JD from Copan, Honduras until 15 March, 2027. Look for activity on various bands [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/dx-news/2026/12/18/dx-news-20-december-2026/",
+      "source": "RSGB"
+    },
+    {
+      "id": "42c4ebcb7176",
+      "title": "Contest News – 20 December 2026",
+      "summary": "The Worked All Britain Christmas Party starts at 0001UTC on Saturday, 26 December and ends at 2359UTC on Wednesday, 6 January. Using all bands and modes, the exchange is your Worked All Britain book number. On Saturday, 26 December, the DARC Christmas Contest runs from 0830 to 1100UTC. Using CW and SSB on the 80 and [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/contest-news/2026/12/18/contest-news-20-december-2026/",
+      "source": "RSGB"
+    },
+    {
+      "id": "ef2500a7d8d5",
+      "title": "Propagation News – 20 December 2026",
+      "summary": "Compiled by G0KYA, G3YLA and G4BAO on Thursday, 17 December. Solar activity has been at low levels with only a few minor C-class solar flares to report. The solar flux index plummeted to 89 on Thursday, 17 December. A brief period of active geomagnetic conditions was observed on Tuesday, 15 December, due to a relatively [&#8230;]",
+      "date": "2026-12-18",
+      "url": "https://rsgb.org/main/blog/news/gb2rs/propagation-news/2026/12/18/propagation-news-20-december-2026/",
+      "source": "RSGB"
+    },
     {
       "id": "087b423cf86e",
       "title": "ANS-347 AMSAT News Service Weekly Bulletins",
