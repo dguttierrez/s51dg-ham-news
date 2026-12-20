@@ -1,6 +1,14 @@
 {
-  "updated_utc": "2026-12-19T13:29:38.509449+00:00",
+  "updated_utc": "2026-12-20T12:06:12.927321+00:00",
   "items": [
+    {
+      "id": "2678cd98ddf5",
+      "title": "ANS-354 AMSAT News Service Weekly Bulletins",
+      "summary": "AMSAT News Service ANS-354 December 20, 2026 In this edition: * OSCAR 1 Marks 65 Years Since the First Amateur Radio Satellite Launch: * Fram2 Astronaut Rabea Rogge Named Ambassador for Berlin Space Exhibition * ESA’s Hera Reveals Massive Impact Crater Left by NASA’s DART Mission * Astroscale’s ADRAS-J Completes Historic Inspection of Orbital Debris ... Read more",
+      "date": "2026-12-20",
+      "url": "https://www.amsat.org/ans-354-amsat-news-service-weekly-bulletins/",
+      "source": "AMSAT"
+    },
     {
       "id": "087b423cf86e",
       "title": "ANS-347 AMSAT News Service Weekly Bulletins",
@@ -71,14 +79,6 @@
       "summary": "AMSAT News Service ANS-291 October 18, 2026 In this edition: * AMSAT 44th Annual Symposium Highlights * AMSAT-UK International Space Colloquium 2026 Highlights * 65 Years of Amateur Radio Satellites * Student-Built CubeSats Launch to Test Open-Source Radio and Intersatellite Communications * AMSAT Director Appoints Three New Ambassadors to Volunteer Network * Meteor Scatter Communications ... Read more",
       "date": "2026-10-18",
       "url": "https://www.amsat.org/ans-291-amsat-news-service-weekly-bulletins/",
-      "source": "AMSAT"
-    },
-    {
-      "id": "c02c9b04cf3a",
-      "title": "ANS-284 AMSAT News Service Weekly Bulletins",
-      "summary": "AMSAT News Service ANS-284 October 11, 2026 In this edition: * AMSAT Board of Directors Re-Elects Senior Officers for 2027 * AMSAT Organizations Launch Six Satellites on Transporter-18 * KENSAT Showcases Individual-Built Amateur Radio CubeSat * Google’s Project Suncatcher Begins Testing AI Computing in Orbit * Blue Origin Unveils 65-Foot Solar Power Tower for Lunar ... Read more",
-      "date": "2026-10-11",
-      "url": "https://www.amsat.org/ans-284-amsat-news-service-weekly-bulletins/",
       "source": "AMSAT"
     },
     {
