@@ -1,0 +1,24 @@
+[
+  {
+    "id": "2026-12-30-t2slo",
+    "date": "2026-12-30",
+    "title": "Slovenski APRS strežnik T2SLO v omrežju Tier-2 – prvi praktični preizkus",
+    "summary": "Slovenski APRS-IS strežnik je vključen v mednarodno omrežje Tier-2 kot T2SLO (slovenia.aprs2.net). S51DG je 29. decembra preizkusil radijsko povezavo z Yaesu FT-991A, Dire Wolfom in PinPoint APRS.",
+    "author": "S51DG",
+    "body": [
+      "Za slovensko radioamatersko skupnost je konec decembra 2026 prinesel pomembno novost: slovenski APRS-IS strežnik je postal del mednarodnega omrežja Tier-2 pod oznako T2SLO in imenom slovenia.aprs2.net, kot izhaja iz informacije o vključitvi strežnika, ki sem jo prejel. Zveza radioamaterjev Slovenije (ZRS) je že v začetku decembra v informacijah SKED objavila začetek testiranja strežnika aprs.hamradio.si:14580. Tudi javno zabeleženi promet na aprs.fi z dne 29. decembra vsebuje oznako T2SLO v poti paketa.",
+      "APRS omogoča izmenjavo lokacij, kratkih sporočil, vremenskih podatkov in telemetrije. APRS-IS je internetni del sistema, Tier-2 pa uporabnikom zagotavlja dostop do tega omrežja prek geografsko razporejenih strežnikov. Radioamaterski prehodi (iGate) lahko povežejo radijski in internetni del sistema.",
+      "Dne 29. decembra sem v svoji postaji preizkusil Yaesu FT-991A z anteno Diamond VX-50 in računalnikom Windows 11. Dire Wolf je služil kot programski TNC za paketni radio AX.25, PinPoint APRS pa kot uporabniški odjemalec. Po začetnem odpravljanju težav z oddajo sem potrdil delovanje oddajanja in preizkusil pošiljanje APRS svetilnika. Pri ločenem preizkusu radijske poti je bil APRS-IS izključen, da sem lahko razlikoval radijsko oddajo od internetnega prometa.",
+      "Za neposredno povezavo s slovenskim strežnikom je predviden naslov slovenia.aprs2.net in standardna odjemalska vrata TCP 14580. Splošno priporočilo Tier-2 za Evropo in Afriko je euro.aprs2.net, ki uporablja skupino regionalnih strežnikov. Stanje omrežja je mogoče spremljati na uradnem nadzornem portalu Tier-2. Uspešen preizkus radijske oddaje sam po sebi ni dokaz dostave vsakega mojega paketa prek T2SLO.",
+      "Vključitev slovenskega strežnika v širšo infrastrukturo je lep primer sodelovanja radioamaterjev. V naslednjih preizkusih se nameravam posvetiti še izmenjavi sporočil, spremljanju poti paketov ter povezovanju radijskega in internetnega dela APRS. 73 de S51DG."
+    ],
+    "sources": [
+      {"label": "ZRS – informacije SKED 2. 12. 2026 (testni APRS-IS strežnik)", "url": "https://www.hamradio.si/2026/12/03/informacije-sked-zrs-02-12-2026/"},
+      {"label": "APRS Tier 2 Network – uradna stran in priporočena vrata", "url": "https://www.aprs2.net/"},
+      {"label": "APRS Tier 2 – uradni nadzornik stanja", "url": "https://status.aprs2.net/"},
+      {"label": "aprs.fi – javni primer poti paketa prek T2SLO (spremenljiv prikaz)", "url": "https://en.aprs.fi/info/a/S57PNX-10"},
+      {"label": "Dire Wolf – uradni repozitorij", "url": "https://github.com/wb2osz/direwolf"},
+      {"label": "PinPoint APRS – uradna stran", "url": "https://www.pinpointaprs.com/"}
+    ]
+  }
+]

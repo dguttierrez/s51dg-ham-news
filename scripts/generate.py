@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Generate static Slovenian HAM news pages from public RSS sources."""
 import os, html, json, re, hashlib
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
-import feedparser
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {
@@ -18,6 +17,8 @@ def clean(text):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", str(text or ""))).strip()
 
 def collect():
+    import feedparser
+
     items, seen = [], set()
     for source, feed in SOURCES.items():
         parsed = feedparser.parse(feed, request_headers={"User-Agent": "S51DG-HAM-News/1.0"})
@@ -36,6 +37,78 @@ def collect():
                               "date": date, "url": url, "source": source})
     items.sort(key=lambda entry: entry["date"], reverse=True)
     return items[:35]
+
+def read_local(path, today):
+    """Read editorial source; fail before publishing if invalid."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError("Local news must be a JSON array")
+    result, seen = [], set()
+    for entry in data:
+        if not isinstance(entry, dict):
+            raise ValueError("Local news entry must be an object")
+        for field in ("id", "date", "title", "summary", "author"):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                raise ValueError(f"Missing/invalid local news field: {field}")
+        slug = entry["id"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or len(slug) > 100 or slug in seen:
+            raise ValueError(f"Invalid or duplicate local id: {slug}")
+        seen.add(slug)
+        published = date.fromisoformat(entry["date"])
+        if published.isoformat() != entry["date"]:
+            raise ValueError(f"Invalid local date: {slug}")
+        body = entry.get("body")
+        if not isinstance(body, list) or not body or any(
+            not isinstance(p, str) or not p.strip() for p in body
+        ):
+            raise ValueError(f"Invalid article body: {slug}")
+        sources = entry.get("sources")
+        if not isinstance(sources, list) or not sources:
+            raise ValueError(f"Missing sources: {slug}")
+        for source in sources:
+            if not isinstance(source, dict) or any(
+                not isinstance(source.get(k), str) or not source[k].strip()
+                for k in ("label", "url")
+            ):
+                raise ValueError(f"Invalid source: {slug}")
+            url = urlparse(source["url"])
+            if (url.scheme != "https" or not url.hostname or url.username
+                    or url.password or any(c.isspace() for c in source["url"])):
+                raise ValueError(f"Invalid source URL: {slug}")
+        if published <= today:
+            result.append({
+                **{k: entry[k] for k in ("date", "title", "summary", "author", "body", "sources")},
+                "id": "local-" + slug,
+                "url": f"news/articles/{slug}.html",
+                "source": "S51DG · Slovenija",
+                "kind": "local",
+            })
+    return result
+
+
+def merge_items(rss, local):
+    # RSS retains its existing cap. Editorial items are never evicted by it.
+    return sorted(local + rss, key=lambda item: item["date"], reverse=True)
+
+
+def article_page(item):
+    esc = lambda value: html.escape(str(value), quote=True)
+    paragraphs = "\n".join(f"<p>{esc(p)}</p>" for p in item["body"])
+    sources = "\n".join(
+        f'<li><a href="{esc(s["url"])}" target="_blank" rel="noopener noreferrer">{esc(s["label"])}</a></li>'
+        for s in item["sources"]
+    )
+    return f"""<!doctype html>
+<html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{esc(item["summary"])}">
+<title>{esc(item["title"])} | S51DG</title><link rel="stylesheet" href="../../assets/style.css"></head>
+<body><header><div class="wrap"><div class="brand">◉ S51DG <span>HAM NEWS</span></div>
+<nav><a href="../../index.html">Aktualne novice</a><a href="../../archive/">Tedenski arhiv</a></nav></div></header>
+<main class="wrap"><article class="local-article"><div class="meta">Slovenija · {esc(item["date"])} · {esc(item["author"])}</div>
+<h1>{esc(item["title"])}</h1><p class="subtitle">{esc(item["summary"])}</p>{paragraphs}
+<h2>Viri in povezave</h2><ul>{sources}</ul></article></main>
+<footer><div class="wrap">S51DG HAM News · Izvirni prispevek.</div></footer></body></html>"""
+
 
 def translate(items):
     if not items or not os.getenv("OPENAI_API_KEY"):
@@ -63,18 +136,23 @@ def translate(items):
         print("Warning: translation failed; original RSS text retained:", error)
     return items
 
-def card(item):
+def card(item, archived=False):
     esc = lambda value: html.escape(str(value), quote=True)
-    return (f'<article class="card"><div class="meta">{esc(item["source"])} · {esc(item["date"] or "Datum ni naveden")}</div>'
-            f'<h2><a href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">{esc(item["title"])}</a></h2>'
+    local = item.get("kind") == "local"
+    url = ("../" if archived and local else "") + item["url"]
+    attrs = '' if local else ' target="_blank" rel="noopener noreferrer"'
+    label = "Preberi članek →" if local else "Izvirni vir ↗"
+    card_class = "card local-card" if local else "card"
+    return (f'<article class="{card_class}"><div class="meta">{esc(item["source"])} · {esc(item["date"] or "Datum ni naveden")}</div>'
+            f'<h2><a href="{esc(url)}"{attrs}>{esc(item["title"])}</a></h2>'
             f'<p>{esc(item["summary"] or "Več v izvirni objavi.")}</p>'
-            f'<a class="source" href="{esc(item["url"])}" target="_blank" rel="noopener noreferrer">Izvirni vir ↗</a></article>')
+            f'<a class="source" href="{esc(url)}"{attrs}>{label}</a></article>')
 
 def render(items, now, archived=False):
     title = "Tedenski HAM pregled" if archived else "HAM novice"
     css = "../assets/style.css" if archived else "assets/style.css"
     nav = '<a href="../index.html">Aktualne novice</a>' if archived else '<a href="archive/">Tedenski arhiv</a>'
-    cards = "\n".join(map(card, items)) or "<p>Novice trenutno niso na voljo.</p>"
+    cards = "\n".join(card(item, archived) for item in items) or "<p>Novice trenutno niso na voljo.</p>"
     return f"""<!doctype html>
 <html lang="sl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="S51DG – HAM novice, DX, digitalni načini in radioamaterski dogodki.">
@@ -86,12 +164,19 @@ def render(items, now, archived=False):
 <section class="cards">{cards}</section></main>
 <footer><div class="wrap">S51DG HAM News · Neuradni pregled · Preveri izvirne vire.</div></footer></body></html>"""
 
-def main():
-    now = datetime.now(timezone.utc)
-    items = translate(collect())
+def main(now=None):
+    now = now or datetime.now(timezone.utc)
+    local = read_local(ROOT / "content/local-news.json", now.date())
+    items = merge_items(translate(collect()), local)
     (ROOT / "news").mkdir(exist_ok=True)
     (ROOT / "archive").mkdir(exist_ok=True)
-    (ROOT / "news/latest.json").write_text(json.dumps({"updated_utc": now.isoformat(), "items": items}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    articles = ROOT / "news/articles"
+    articles.mkdir(exist_ok=True)
+    for item in local:
+        (ROOT / item["url"]).write_text(article_page(item), encoding="utf-8")
+    # Keep the existing feed schema; body and sources are on the article page.
+    public = [{k: v for k, v in item.items() if k not in ("body", "sources")} for item in items]
+    (ROOT / "news/latest.json").write_text(json.dumps({"updated_utc": now.isoformat(), "items": public}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (ROOT / "index.html").write_text(render(items, now), encoding="utf-8")
     if os.getenv("WEEKLY") == "1":
         (ROOT / "archive" / (now.strftime("%Y-%m-%d") + ".html")).write_text(render(items, now, archived=True), encoding="utf-8")
