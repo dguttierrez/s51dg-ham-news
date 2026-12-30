@@ -1,6 +1,8 @@
 import json
 import os
 import tempfile
+import sys
+from types import SimpleNamespace
 import unittest
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -121,6 +123,173 @@ class LocalNewsTests(unittest.TestCase):
                 generate.main(NOW)
             collect.assert_not_called()
         self.assertEqual(previous, (self.root / "news/latest.json").read_bytes())
+
+    def test_structured_blocks_and_image(self):
+        image = self.root / "assets/articles/test-novica/slika.png"
+        image.parent.mkdir(parents=True)
+        image.write_bytes(b"fixture")
+        body = [
+            {"type": "heading", "level": 2, "text": "Naslov <script>"},
+            {"type": "heading", "level": 3, "text": "Podnaslov"},
+            {"type": "paragraph", "text": "Odstavek"},
+            {"type": "image", "src": "assets/articles/test-novica/slika.png",
+             "alt": "Moja postaja", "caption": "Opis & podpis"},
+            {"type": "table", "headers": ["Parameter", "Vrednost"],
+             "rows": [["Strežnik", "<script>"]]},
+            {"type": "code", "text": "host < test\nport=14580"},
+        ]
+        self.write([{**ARTICLE, "body": body}])
+        self.build()
+        page = (self.root / "news/articles/test-novica.html").read_text()
+        for expected in ('<h2>Naslov &lt;script&gt;</h2>', '<h3>Podnaslov</h3>',
+                         '<p>Odstavek</p>', 'src="../../assets/articles/test-novica/slika.png"',
+                         'alt="Moja postaja"', '<figcaption>Opis &amp; podpis</figcaption>',
+                         '<th scope="col">Parameter</th>', '<td>&lt;script&gt;</td>',
+                         '<pre><code>host &lt; test\nport=14580</code></pre>'):
+            self.assertIn(expected, page)
+        self.assertNotIn("<script>", page)
+        self.assertEqual((self.root / "news/articles/../../assets/articles/test-novica/slika.png").resolve(), image)
+
+    def test_invalid_blocks_rejected(self):
+        invalid = [
+            {"type": "html", "text": "<script>"},
+            {"type": "heading", "level": 1, "text": "Invalid"},
+            {"type": "heading", "level": 2.0, "text": "Invalid"},
+            {"type": "code", "text": ""},
+            {"type": "image", "src": "https://example.org/a.png", "alt": "A"},
+            {"type": "image", "src": "assets/articles/test-novica/../a.png", "alt": "A"},
+            {"type": "image", "src": "assets/articles/test-novica/missing.png", "alt": "A"},
+            {"type": "image", "src": "assets/articles/test-novica/a.svg", "alt": "A"},
+            {"type": "table", "headers": ["A", "B"], "rows": [["C"]]},
+            {"type": "table", "headers": ["A"], "rows": [["B", "C"]]},
+        ]
+        for block in invalid:
+            with self.subTest(block=block):
+                self.write([{**ARTICLE, "body": [block]}])
+                with self.assertRaises(ValueError):
+                    self.load()
+
+    def test_symlink_image_is_rejected(self):
+        target = self.root / "private.png"
+        target.write_bytes(b"fixture")
+        image = self.root / "assets/articles/test-novica/slika.png"
+        image.parent.mkdir(parents=True)
+        image.symlink_to(target)
+        self.write([{**ARTICLE, "body": [
+            {"type": "image", "src": "assets/articles/test-novica/slika.png", "alt": "A"}
+        ]}])
+        with self.assertRaises(ValueError):
+            self.load()
+
+    def test_local_index_and_navigation(self):
+        self.build(weekly="1")
+        local = (self.root / "news/index.html").read_text()
+        self.assertIn("<h1>Slovenske novice</h1>", local)
+        self.assertIn('href="../news/articles/test-novica.html"', local)
+        self.assertNotIn('https://example.org/rss', local)
+        self.assertIn('href="../index.html"', local)
+        self.assertIn('href="news/"', (self.root / "index.html").read_text())
+        self.assertIn('href="../news/"', (self.root / "archive/2026-12-30.html").read_text())
+        self.assertIn('href="../news/"', (self.root / "archive/index.html").read_text())
+        self.assertIn('href="../">Slovenske novice', (self.root / "news/articles/test-novica.html").read_text())
+
+    def test_partial_rss_failure_keeps_previous_source(self):
+        old = {**RSS, "source": "AMSAT", "id": "old"}
+        parsed = SimpleNamespace(entries=[{"title":"Novo", "link":"https://example.org/new",
+                                          "summary":"Opis"}], bozo=False)
+        with patch.object(generate, "SOURCES", {"AMSAT":"a", "ARRL":"b"}), \
+             patch.object(generate, "fetch_feed", side_effect=[OSError("offline"), parsed]):
+            result = generate.collect([old])
+        self.assertEqual(len(result), 2)
+        cached = next(i for i in result if i["source"] == "AMSAT")
+        fresh = next(i for i in result if i["source"] == "ARRL")
+        self.assertTrue(cached["cached"])
+        self.assertFalse(fresh.get("cached", False))
+        self.assertIn("zadnji znani zapis", generate.card(cached))
+
+    def test_all_rss_failed_keeps_local_and_cached_foreign_items(self):
+        old = {**RSS, "source": "AMSAT"}
+        self.build(rss=[old])
+        with patch.object(generate, "ROOT", self.root), \
+             patch.object(generate, "fetch_feed", side_effect=TimeoutError("timeout")), \
+             patch.dict(os.environ, {"WEEKLY":"1", "OPENAI_API_KEY":""}):
+            generate.main(NOW)
+        data = json.loads((self.root / "news/latest.json").read_text())
+        self.assertEqual(len(data["items"]), 2)
+        self.assertEqual(data["items"][0]["kind"], "local")
+        self.assertTrue(data["items"][1]["cached"])
+        self.assertTrue((self.root / "archive/2026-12-30.html").exists())
+
+    def test_no_rss_or_openai_still_creates_local_pages(self):
+        with patch.object(generate, "ROOT", self.root), \
+             patch.object(generate, "collect", side_effect=OSError("offline")), \
+             patch.object(generate, "translate", side_effect=RuntimeError("offline")), \
+             patch.dict(os.environ, {"WEEKLY":"1"}):
+            generate.main(NOW)
+        data = json.loads((self.root / "news/latest.json").read_text())
+        self.assertEqual([i["id"] for i in data["items"]], ["local-test-novica"])
+        self.assertTrue((self.root / "archive/2026-12-30.html").exists())
+        self.assertTrue((self.root / "news/index.html").exists())
+
+    def test_cached_items_skip_openai_and_constructor_failure_is_safe(self):
+        from unittest.mock import Mock
+        constructor = Mock(side_effect=RuntimeError("unavailable"))
+        cached = {**RSS, "cached": True}
+        fresh = RSS.copy()
+        with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=constructor)}), \
+             patch.dict(os.environ, {"OPENAI_API_KEY":"test"}):
+            self.assertEqual(generate.translate([cached]), [cached])
+            constructor.assert_not_called()
+            self.assertEqual(generate.translate([fresh]), [fresh])
+            constructor.assert_called_once_with(timeout=30, max_retries=1)
+
+    def test_fetch_feed_uses_timeout_and_response_size_limit(self):
+        from unittest.mock import MagicMock, Mock
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.read.return_value = b"<rss/>"
+        response.geturl.return_value = "https://example.org/feed"
+        response.headers = {"Content-Type": "application/rss+xml"}
+        parse = Mock(return_value=SimpleNamespace(entries=[]))
+        with patch.dict(sys.modules, {"feedparser": SimpleNamespace(parse=parse)}), \
+             patch.object(generate, "urlopen", return_value=response) as urlopen:
+            generate.fetch_feed("https://example.org/feed")
+            self.assertEqual(urlopen.call_args.kwargs["timeout"], 15)
+            response.read.assert_called_once_with(5 * 1024 * 1024 + 1)
+            parse.assert_called_once_with(b"<rss/>", response_headers={
+                "content-location": "https://example.org/feed",
+                "content-type": "application/rss+xml",
+            })
+            response.read.return_value = b"x" * (5 * 1024 * 1024 + 1)
+            with self.assertRaises(ValueError):
+                generate.fetch_feed("https://example.org/feed")
+
+    def test_successful_translation_only_sends_fresh_items(self):
+        from unittest.mock import MagicMock
+        client = MagicMock()
+        client.chat.completions.create.return_value = SimpleNamespace(choices=[
+            SimpleNamespace(message=SimpleNamespace(content=json.dumps({"items":[
+                {"id":"abc123","title_sl":"Prevedeno","summary_sl":"Opis"}
+            ]})))
+        ])
+        constructor = MagicMock(return_value=client)
+        cached = {**RSS, "id":"old", "cached":True}
+        fresh = RSS.copy()
+        with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=constructor)}), \
+             patch.dict(os.environ, {"OPENAI_API_KEY":"test"}):
+            result = generate.translate([cached, fresh])
+        payload = json.loads(client.chat.completions.create.call_args.kwargs["messages"][1]["content"])
+        self.assertEqual([item["id"] for item in payload], ["abc123"])
+        self.assertEqual(result[0]["title"], RSS["title"])
+        self.assertEqual(result[1]["title"], "Prevedeno")
+
+    def test_previous_cache_excludes_editorial_and_invalid_urls(self):
+        path = self.root / "news/latest.json"
+        path.parent.mkdir()
+        old = {**RSS, "source": "AMSAT"}
+        path.write_text(json.dumps({"items": [old, {**old, "kind":"local"},
+                                             {**old, "url":"javascript:alert(1)"}]}))
+        self.assertEqual(generate.previous_rss(path), [old])
 
     def test_real_editorial_file_is_valid(self):
         articles = generate.read_local(
