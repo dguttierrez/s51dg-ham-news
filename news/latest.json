@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-31T12:18:55.091174+00:00",
+  "updated_utc": "2026-12-31T14:26:42.476413+00:00",
   "items": [
     {
       "id": "b5b4d87b3b29",
@@ -11,13 +11,22 @@
       "category": "regional"
     },
     {
-      "id": "8639bf78d6e5",
-      "title": "DX-WORLD Weekly Bulletin",
-      "summary": "[#695] The latest FREE NON-SUBSCRIPTION DX-World Weekly Bulletin written by Bjorn ON9CFG is available to download. Click below to get the newest edition which this week runs to 20 pages. Previous bulletins can all be found here. Please contact Bjorn with any updates or errors. DOWNLOAD THE LATEST BULLETIN ﻿﻿ The post DX-WORLD Weekly Bulletin first appeared on DX-World .",
+      "id": "3f2e4e7920de",
+      "title": "Happy New Year!",
+      "summary": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year, DX-World will continue to provide a global platform in publishing the very latest DX news […] The post Happy New Year! first appeared on DX-World .",
       "date": "2026-12-31",
-      "url": "https://www.dx-world.net/dx-world-weekly-bulletin-200/",
+      "url": "https://www.dx-world.net/happy-new-year-2026/",
       "source": "DX-World",
       "category": "dx"
+    },
+    {
+      "id": "15d8b16c073d",
+      "title": "OnAllBands Takes a Look Back at the 2026 Ham Radio Year",
+      "summary": "We turn the calendar page tomorrow to welcome a fresh ham radio year of rag-chews, emergency ops, contests, and dreams of capturing the rarest of the rare. P5? Not likely, […] The post OnAllBands Takes a Look Back at the 2026 Ham Radio Year appeared first on OnAllBands .",
+      "date": "2026-12-31",
+      "url": "https://www.onallbands.com/onallbands-takes-a-look-back-at-the-2026-ham-radio-year/",
+      "source": "OnAllBands",
+      "category": "tech"
     },
     {
       "id": "dc2b581fc1a6",
@@ -38,13 +47,40 @@
       "category": "international"
     },
     {
-      "id": "f99f93f6afd2",
-      "title": "Looking for a SOTA Challenge in 2027?",
-      "summary": "Try SOTA Badges! In 2026, I decided (as many of us do) to embark on a personal challenge. I was spurred on by the re-vamped database and all the nice and new badges, complete with icons and hover over descriptions. The challenge has taken me some interesting places, made me try new and different stuff, and erm…spend some money on new kit. Alex @GM5ALX helpfully jumped on the band wagon, so many of our badges were earned jointly via summit to summit calls, which unlocked a loa",
+      "id": "b11f2d90dcc8",
+      "title": "Your SOTA Goals for 2027!",
+      "summary": "Let’s get the ball rolling for this then 2026 goals were for me: Get to 150 uniques - Done, and actually got 175 so not bad going, but I have used a lot of holiday to do SOTA activations so maybe my increase will not be so much next year Get mountain goat - Done, and my mountain goat day was pretty fun ticking over 1000 on my closest summit to home. Look at potential multi-day operations, with looking at camping overnight - Not done an overnight camp yet, but have done back t",
       "date": "2026-12-31",
-      "url": "https://reflector.sota.org.uk/t/looking-for-a-sota-challenge-in-2027/42539",
+      "url": "https://reflector.sota.org.uk/t/your-sota-goals-for-2027/42542",
       "source": "SOTA Reflector (skupnost)",
       "category": "portable"
+    },
+    {
+      "id": "8639bf78d6e5",
+      "title": "DX-WORLD Weekly Bulletin",
+      "summary": "[#695] The latest FREE NON-SUBSCRIPTION DX-World Weekly Bulletin written by Bjorn ON9CFG is available to download. Click below to get the newest edition which this week runs to 20 pages. Previous bulletins can all be found here. Please contact Bjorn with any updates or errors. DOWNLOAD THE LATEST BULLETIN ﻿﻿ The post DX-WORLD Weekly Bulletin first appeared on DX-World .",
+      "date": "2026-12-31",
+      "url": "https://www.dx-world.net/dx-world-weekly-bulletin-200/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "53640816a51a",
+      "title": "Samuel EA4AWF x 1 MG",
+      "summary": "Our friend Samuel has reached his first “Mountain Goat” (MG) status through enthusiastic dedication and hard work, combining HF activations with highly successful participation in the SOTA Challenge on VHF and UHF. Congratulations on this achievement! We look forward to many more QSOs and S2S (summit-to-summit) contacts. 73/88 EA4DOS Elena EA4DON Alex Nuestro amigo Samuel alcanza su primer MG con entusiasta dedicacion y esfuerzo, combinando activaciones en HF y participando c",
+      "date": "2026-12-31",
+      "url": "https://reflector.sota.org.uk/t/samuel-ea4awf-x-1-mg/42541",
+      "source": "SOTA Reflector (skupnost)",
+      "category": "portable"
+    },
+    {
+      "id": "f5193914d483",
+      "title": "A52P – Bhutan",
+      "summary": "[INFO] – Janusz has received a copy of the A52P license where 80m and 60m are included, so if there is enough place for antennas he will spend some time on lower bands, too. [DECEMBER 16] – Due to excess baggage restrictions and available space in the QTH, reports Janusz SP9FIH, that he won’t be […] The post A52P – Bhutan first appeared on DX-World .",
+      "date": "2026-12-31",
+      "url": "https://www.dx-world.net/a52p-bhutan/",
+      "source": "DX-World",
+      "category": "dx"
     },
     {
       "id": "e6087868f4ad",
@@ -63,6 +99,15 @@
       "url": "https://www.dx-world.net/vu4dx-andaman-islands/",
       "source": "DX-World",
       "category": "dx"
+    },
+    {
+      "id": "f99f93f6afd2",
+      "title": "Looking for a SOTA Challenge in 2027?",
+      "summary": "Try SOTA Badges! In 2026, I decided (as many of us do) to embark on a personal challenge. I was spurred on by the re-vamped database and all the nice and new badges, complete with icons and hover over descriptions. The challenge has taken me some interesting places, made me try new and different stuff, and erm…spend some money on new kit. Alex @GM5ALX helpfully jumped on the band wagon, so many of our badges were earned jointly via summit to summit calls, which unlocked a loa",
+      "date": "2026-12-31",
+      "url": "https://reflector.sota.org.uk/t/looking-for-a-sota-challenge-in-2027/42539",
+      "source": "SOTA Reflector (skupnost)",
+      "category": "portable"
     },
     {
       "date": "2026-12-30",
@@ -94,15 +139,6 @@
       "category": "tech"
     },
     {
-      "id": "d7964be0af0c",
-      "title": "Ham Radio Tech—Moonbounce on a Budget, Part 1",
-      "summary": "Bouncing a 70cm signal off the Moon and pulling a faint echo back to Earth is a tough engineering puzzle on any budget, and building on a shoestring brings obvious […] The post Ham Radio Tech—Moonbounce on a Budget, Part 1 appeared first on OnAllBands .",
-      "date": "2026-12-30",
-      "url": "https://www.onallbands.com/ham-radio-tech-moonbounce-on-a-budget-part-1/",
-      "source": "OnAllBands",
-      "category": "satellites"
-    },
-    {
       "id": "f5772f2d64f2",
       "title": "1.9-beta1: Newer version for uses: actions/checkout",
       "summary": "Should fix complaint about node20",
@@ -130,6 +166,15 @@
       "category": "international"
     },
     {
+      "id": "d7964be0af0c",
+      "title": "Ham Radio Tech—Moonbounce on a Budget, Part 1",
+      "summary": "Bouncing a 70cm signal off the Moon and pulling a faint echo back to Earth is a tough engineering puzzle on any budget, and building on a shoestring brings obvious […] The post Ham Radio Tech—Moonbounce on a Budget, Part 1 appeared first on OnAllBands .",
+      "date": "2026-12-30",
+      "url": "https://www.onallbands.com/ham-radio-tech-moonbounce-on-a-budget-part-1/",
+      "source": "OnAllBands",
+      "category": "satellites"
+    },
+    {
       "id": "0c834eb08d1c",
       "title": "IonoSpotter at OK1HRA in JO60",
       "summary": "Live multi-band SDR spotter at OK1HRA in JO60 decoding CW, digital modes, and WSPR across seven bands with real-time mapping and telemetry. - Listed in Internet and Radio/WebSDR",
@@ -148,15 +193,6 @@
       "category": "tech"
     },
     {
-      "id": "c0ce2d9f35c8",
-      "title": "2027 6th Annual W7O/PNW Campout",
-      "summary": "Greetings! Rumors got out and people are already reserving spaces so time to make an official announcement! The 6th Annual W7O Campout will be July 9-12, 2027 at Howard Prairie Resort in Southern Oregon, E of Ashland, a county park surrounded by the Cascade Siskiyou National Monument . We utilized this campgound in 2024 as an emergency change of plans and it was well loved for its shade, few mosquitoes, lake edge, and of course, plenty of summits! We hope that many will join ",
-      "date": "2026-12-30",
-      "url": "https://reflector.sota.org.uk/t/2027-6th-annual-w7o-pnw-campout/42533",
-      "source": "SOTA Reflector (skupnost)",
-      "category": "portable"
-    },
-    {
       "id": "18b0930fd2ad",
       "title": "HamCation® Honors Five Radio Amateurs",
       "summary": "HamCation® Honors Five Radio Amateurs The 2027 Orlando HamCation® will honor five radio amateurs with its three annual awards this coming February. The 2027 Carole Perry Educator of the Year award goes to Beatriz “Betty” Berriz Castro, KR4EJZ, of Orlando, Florida, in recognition of her outstanding work introducing students at Sally Ride Elementary School to amateur radio and electronic communicat...",
@@ -173,33 +209,6 @@
       "url": "https://www.arrl.org/news/view/new-fcc-license-fees-to-take-effect-january-27-2027",
       "source": "ARRL",
       "category": "international"
-    },
-    {
-      "id": "385e19661e0c",
-      "title": "XU7X – Cambodia",
-      "summary": "[UPDATE] – The XU7X team announces improvements to their website (xu7x.net). A new Donations page inviting DX clubs, groups and individual operators to help offset the heavy logistics costs of air-transporting radios, amplifiers, accessories and antennas for seven simultaneous stations from Koh Rong Island. – PayPal: paypal.me/xu7xdx. – Check/money order payable to “XU7X DXpedition”, P.O. […] The post XU7X – Cambodia first appeared on DX-World .",
-      "date": "2026-12-30",
-      "url": "https://www.dx-world.net/xu7x-cambodia/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "d43920d0dfce",
-      "title": "VK9WA – Willis Island",
-      "summary": "[INFO] by Col, VK6JE. I have now made my email public (vk6je@outlook.com) as there has been some interest in contacting me. Please note, I am working on Willis Island and this will take priority with my time. I am also not a night owl and tend to be in bed by 9:30pm local. Late nights […] The post VK9WA – Willis Island first appeared on DX-World .",
-      "date": "2026-12-30",
-      "url": "https://www.dx-world.net/vk9wa-willis-island/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "674faca30121",
-      "title": "New year midnight activations",
-      "summary": "Most years I camp out on new year’s eve, although since I started SOTA a few years ago I’ve not been lucky enough to have suitable weather for a summit camp. The closest i got was A night on Cross Fell (G/NP-001) , which I bailed at about 8pm an d headed for the nearby bothy due to the wind forecast deteriorating. It looks like the forecast this year might just allow a summit top camp. Wind gust forecast for Thursday evening on Seatallan (G/LD-025) is 40mph at lunchtime on ne",
-      "date": "2026-12-30",
-      "url": "https://reflector.sota.org.uk/t/new-year-midnight-activations/42532",
-      "source": "SOTA Reflector (skupnost)",
-      "category": "portable"
     },
     {
       "id": "325b0f6384ea",
@@ -346,15 +355,6 @@
       "category": "portable"
     },
     {
-      "id": "9d53764dbc67",
-      "title": "Ham Radio Youth Insights—Tips for Logging and Confirming Contacts as a Beginner",
-      "summary": "As a new ham, figuring out the best way to log contacts and get confirmations for them can be overwhelming, and almost every ham you talk with will tell you […] The post Ham Radio Youth Insights—Tips for Logging and Confirming Contacts as a Beginner appeared first on OnAllBands .",
-      "date": "2026-12-22",
-      "url": "https://www.onallbands.com/ham-radio-youth-insights-tips-for-logging-and-confirming-contacts-as-a-beginner/",
-      "source": "OnAllBands",
-      "category": "tech"
-    },
-    {
       "id": "286fd77dc1f3",
       "title": "Božićni domjenak 2026.",
       "summary": "Radioamateri Zajednice radioamatera Herceg Bosne okupili su se u nedjelju 20.12.2026. na tradicionalnom Božićnom domjenku, koji se ove godine održao u Čapljini. Ovaj događaj, koji se svake godine organizira u […]",
@@ -380,6 +380,15 @@
       "url": "https://www.iaru-r1.org/2026/iaru-r1-vhf-handbook/",
       "source": "IARU Region 1",
       "category": "international"
+    },
+    {
+      "id": "6a4ae9e7d335",
+      "title": "Pomoć za nastradale u Bariču",
+      "summary": "Postovani radio-amateri, Do sada smo prikupili skoro 200.000 dinara donacija za pomoć postradalima u Bariču. Veliko hvala svim",
+      "date": "2026-12-14",
+      "url": "https://yu1srs.org.rs/pomoc-za-nastradale-u-baricu/",
+      "source": "SRS · Srbija",
+      "category": "regional"
     },
     {
       "id": "73eed571c5d1",
@@ -409,15 +418,6 @@
       "category": "slovenia"
     },
     {
-      "id": "5cba5ded368a",
-      "title": "Hungary: Experimental Amateur Radio Operation in the 7200–7300 kHz Frequency Range",
-      "summary": "Hungary has become the first country in IARU Region 1 to permit experimental amateur radio operation in the 7200–7300 kHz range. The authorisation follows an initiative by the Hungarian Radio Amateur Society (MRASZ) and cooperation with the National Media and…",
-      "date": "2026-12-09",
-      "url": "https://www.iaru-r1.org/2026/hungary-experimental-amateur-radio-operation-in-the-7200-7300-khzfrequency-range/",
-      "source": "IARU Region 1",
-      "category": "international"
-    },
-    {
       "id": "3b321c96a8d2",
       "title": "ARISS News Release 26-75 Nine US Schools Moved Forward in ARISS Selection Process",
       "summary": "December 5, 2026: Amateur Radio on the International Space Station (ARISS) is pleased to announce that 9 US schools have been selected for ARISS contacts in 2027. These schools submitted proposals during the recent proposal window and have been accepted to move forward in the processes of planning to host a scheduled amateur radio contact with crew on the ISS. The primary goal of the ARISS program is to engage young people in Science, Technology, Engineering, Arts and Math (S",
@@ -436,13 +436,13 @@
       "category": "slovenia"
     },
     {
-      "id": "f2c128d875d3",
-      "title": "Zapisnik 28. korespondenčne seje UO ZRS 26.11.2026",
-      "summary": "Zapisnik je na voljo tule:Zapisnik",
-      "date": "2026-12-04",
-      "url": "https://www.hamradio.si/2026/12/04/zapisnik-28-korespondencne-seje-uo-zrs-26-11-2026/",
-      "source": "ZRS",
-      "category": "slovenia"
+      "id": "66de8a2299dd",
+      "title": "YOTA plan za decembar 2026.",
+      "summary": "Dragi mladi radio-amateri, decembar je ponovo mesec mladih radio-amatera! I ove godine Srbija ima dva YOTA znaka: YU26YOTA",
+      "date": "2026-12-03",
+      "url": "https://yu1srs.org.rs/yota-plan-za-decembar-2026/",
+      "source": "SRS · Srbija",
+      "category": "regional"
     }
   ]
 }
