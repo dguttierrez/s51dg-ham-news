@@ -2,6 +2,8 @@ import json
 import os
 import tempfile
 import sys
+import shutil
+import subprocess
 from types import SimpleNamespace
 import unittest
 from datetime import date, datetime, timezone
@@ -290,6 +292,99 @@ class LocalNewsTests(unittest.TestCase):
         path.write_text(json.dumps({"items": [old, {**old, "kind":"local"},
                                              {**old, "url":"javascript:alert(1)"}]}))
         self.assertEqual(generate.previous_rss(path), [old])
+
+    def test_source_balance_freshness_and_undated_limit(self):
+        def item(source, index, published, title="News"):
+            return {**RSS, "source": source, "id": str(index),
+                    "url": f"https://example.org/{source.replace(' ', '-')}/{index}",
+                    "date": published, "title": title}
+        crowded = [item("AMSAT", i, "2026-12-30", f"ANS-{i} AMSAT News Service")
+                   for i in range(10)]
+        crowded += [item("DX-World", i, "2026-12-30") for i in range(10)]
+        crowded += [item("ZRS", 99, "2026-12-09"),
+                    item("ARRL", 1, "2026-10-01"),
+                    item("ARRL", 2, "2027-01-01"),
+                    item("RSGB", 1, ""), item("RSGB", 2, "")]
+        selected = generate.select_rss(crowded, NOW.date())
+        self.assertEqual(len([i for i in selected if i["source"] == "AMSAT"]), 2)
+        self.assertEqual(len([i for i in selected if i["source"] == "DX-World"]), 5)
+        self.assertEqual(len([i for i in selected if i["source"] == "RSGB"]), 1)
+        self.assertFalse(any(i["source"] == "ARRL" for i in selected))
+        self.assertTrue(any(i["source"] == "ZRS" for i in selected))
+        with patch.object(generate, "MAX_RSS", 4):
+            self.assertEqual(len({i["source"] for i in generate.select_rss(crowded, NOW.date())}), 4)
+
+    def test_duplicate_links_and_cached_priority(self):
+        live = {**RSS, "source": "ARRL"}
+        cached = {**RSS, "source": "RSGB", "cached": True}
+        result = generate.select_rss([cached, live], NOW.date())
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["source"], "ARRL")
+
+    def test_arrl_legacy_http_links_and_fallback(self):
+        parsed = SimpleNamespace(entries=[
+            {"title": "New RFI Book", "link": "http://www.arrl.org/news/view/book"},
+            {"title": "unsafe", "link": "http://evil.example/"},
+        ], bozo=False)
+        with patch.object(generate, "SOURCES", {"ARRL": "primary"}), \
+             patch.object(generate, "FEED_FALLBACKS", {"ARRL": ("backup",)}), \
+             patch.object(generate, "fetch_feed", side_effect=[OSError("offline"), parsed]):
+            result = generate.collect(today=NOW.date())
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["url"], "https://www.arrl.org/news/view/book")
+        self.assertEqual(result[0]["category"], "tech")
+        self.assertEqual(generate.publication_url("http://www.arrl.org@evil.example/", "ARRL"), "")
+        self.assertEqual(generate.publication_url("http://other.example/", "RSGB"), "")
+
+    def test_zrs_and_categories_and_theme_everywhere(self):
+        zrs = {**RSS, "source": "ZRS", "url": "https://www.hamradio.si/novica"}
+        dx = {**RSS, "source": "DX-World", "url": "https://dx-world.net/news/"}
+        old_archive = self.root / "archive/2026-12-20.html"
+        old_archive.parent.mkdir()
+        old_archive.write_text("<html><head></head><body>Arhivska vsebina</body></html>")
+        self.build(rss=[zrs, dx], weekly="1")
+        home = (self.root / "index.html").read_text()
+        local = (self.root / "news/index.html").read_text()
+        self.assertIn('id="slovenia"', home)
+        self.assertIn('id="dx"', home)
+        self.assertIn(zrs["url"], local)
+        self.assertNotIn(dx["url"], local)
+        for file in ("index.html", "news/index.html", "news/articles/test-novica.html",
+                     "archive/index.html", "archive/2026-12-30.html", "archive/2026-12-20.html"):
+            self.assertIn("assets/theme.js", (self.root / file).read_text(), file)
+        old = old_archive.read_text()
+        self.assertIn("Arhivska vsebina", old)
+        self.build(rss=[])
+        self.assertEqual(old_archive.read_text(), old)
+
+    def test_zrs_not_translated(self):
+        from unittest.mock import Mock
+        constructor = Mock()
+        item = {**RSS, "source": "ZRS"}
+        with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=constructor)}), \
+             patch.dict(os.environ, {"OPENAI_API_KEY": "test"}):
+            self.assertEqual(generate.translate([item]), [item])
+            constructor.assert_not_called()
+
+    def test_regional_sources_and_syndication_filters(self):
+        original = {**RSS, "title": "New FCC License Fees", "source": "ARRL"}
+        mirror = {**original, "url": "https://twiar.net/copy", "source": "This Week in Amateur Radio",
+                  "title": "via the ARRL: New FCC License Fees"}
+        revoked = {**RSS, "url": "https://github.com/example/revoked",
+                   "title": "Firmware Alpha (Revoked)", "source": "Meshtastic firmware"}
+        regional = {**RSS, "source": "HRS · Hrvaška", "url": "https://www.hamradio.hr/vijesti/",
+                    "title": "9A DX Contest"}
+        selected = generate.select_rss([mirror, original, revoked, regional], NOW.date())
+        self.assertEqual(len(selected), 2)
+        self.assertEqual(generate.category_for(regional), "regional")
+        self.assertIn('id="regional"', generate.render(selected, NOW))
+        self.assertIn('https://www.hamradio.hr/vijesti/', generate.render(selected, NOW))
+        self.assertEqual(generate.category_for({**RSS, "source": "ZRS dogodki"}), "slovenia")
+        self.assertEqual(generate.category_for({**RSS, "source": "RSGB Contest News"}), "contests")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required for the theme test")
+    def test_theme_javascript(self):
+        subprocess.run(["node", str(Path(__file__).with_name("test_theme.js"))], check=True)
 
     def test_real_editorial_file_is_valid(self):
         articles = generate.read_local(

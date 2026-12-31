@@ -22,13 +22,13 @@ Uredi `content/local-news.json` (UTF-8). Vsak zapis ima:
 - `sources`: seznam objektov `{"label": "...", "url": "https://..."}`.
 
 Primer je prispevek o T2SLO. JSON je uredniški vir, ne rezultat generatorja.
-Vsi objavljeni lokalni članki se združijo z največ 35 novicami RSS in
-razvrstijo po datumu; lokalni imajo prednost pri enakem datumu. Samo
-RSS gre v prevajalnik. Članki so dostopni na `news/articles/<id>.html`,
-tudi iz sobotnega arhiva. Razdelek `news/` prikazuje samo slovenske novice. Kot doslej arhiv predstavlja posnetek naslovnice
+Vsi objavljeni lokalni članki se združijo z največ 48 novicami RSS in
+razvrstijo po datumu; lokalni imajo prednost pri enakem datumu. Tuji
+RSS gre v prevajalnik; ZRS (tudi dogodkov) in lastnih prispevkov ne prevajamo. Članki so dostopni na `news/articles/<id>.html`,
+tudi iz sobotnega arhiva. Razdelek `news/` prikazuje lastne slovenske prispevke in RSS novice ZRS. Kot doslej arhiv predstavlja posnetek naslovnice
 na dan izdelave, zato se starejše lokalne novice lahko ponovijo v več
-tedenskih pregledih. Vsak dan se ponovno izdela članek iz vira, arhivskih
-HTML datotek drugih datumov pa generator ne spreminja. Ne briši objavljenih
+tedenskih pregledih. Vsak dan se ponovno izdela članek iz vira, vsebina starejših arhivskih
+HTML datotek ostane nespremenjena (enkratna dopolnitev s skripto za temo). Ne briši objavljenih
 ID-jev ali generiranih strani, če želiš ohraniti stare arhivske povezave.
 
 Pred objavo:
@@ -96,3 +96,39 @@ uporabne novice. Ob napaki OpenAI se uporabijo izvirni RSS naslovi in
 povzetki. Slovenski prispevki se generirajo tudi, če ni nobenega delujočega
 RSS vira ali OpenAI API-ja. Neveljaven uredniški JSON ostaja razlog za
 ustavitev generatorja, da se ne objavijo nepopolni podatki.
+
+
+## Razširjeni viri in izbor (v1.2)
+
+Viri v `scripts/generate.py`:
+
+- Slovenija: ZRS in koledar dogodkov ZRS.
+- Regija: HRS (Hrvaška), SRS (Srbija), ZRHB (BiH). ARAuBiH in SRRS
+  nista samodejno vključena, saj preverjeni RSS povezavi vračata napake.
+- Mednarodno: IARU Region 1, ARRL (popravljene stare HTTP povezave), RSGB in njegov Contest News,
+  This Week in Amateur Radio (agregator).
+- DX: DX-World.
+- Sateliti: AMSAT in ARISS (sporočila za javnost).
+- Digitalno: APRS Foundation, Meshtastic (blog in izdaje firmware), Dire Wolf.
+- Tehnika: Hackaday Ham Radio, DXZone, OnAllBands (vsebuje tudi POTA).
+- SOTA: SOTA Reflector (forum skupnosti, ni uradno uredništvo).
+
+Generator na naslovnici razvršča novice v vsebinske razdelke in prikazuje samo
+neprazne kategorije. Izbere največ 48 RSS zapisov, praviloma največ pet na vir
+(tri s foruma SOTA in dva tedenska pregleda RSGB Contest News), največ dva biltena ANS in največ en zapis brez datuma na vir.
+Datirane novice so stare največ 30 dni, prihodnji datumi se izločijo;
+za lastne članke omejitev ne velja. Vsak aktiven vir najprej dobi eno mesto in nato drugo, če ima dovolj svežih novic;
+preostanek izbora se dopolni po svežini. Enaki URL-ji in prepoznane kopije naslovov
+TWIAR se izločijo, prav tako umaknjene izdaje firmware. Razvrstitev po temi temelji
+na viru in ključnih besedah naslova; ni odvisna od OpenAI. Starejši predpomnjeni
+RSS zapisi po 30 dneh potečejo tudi ob daljšem izpadu vira.
+Viri brez svežih novic se ne prikazujejo na silo. POTA je za zdaj vključena
+prek tematskih objav drugih virov, ker neposrednega uradnega RSS nismo potrdili.
+
+### Barvna tema
+
+V navigaciji na vseh generiranih straneh je izbira Samodejno / Svetla / Temna.
+Privzeto sledi sistemskim nastavitvam, izbira se shrani lokalno v brskalniku
+(`localStorage`). Brez JavaScripta je prikaz še vedno prilagojen sistemski temi.
+Nova datoteka `assets/theme.js` se objavi z obstoječim cPanel skriptom.
+Za preizkus: `node tests/test_theme.js`.
