@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T21:47:58.677274+00:00",
+  "updated_utc": "2027-01-01T22:07:18.582629+00:00",
   "items": [
     {
       "id": "e07b26dd4592",
@@ -397,8 +397,7 @@
       "date": "2026-12-14",
       "url": "https://yu1srs.org.rs/pomoc-za-nastradale-u-baricu/",
       "source": "SRS · Srbija",
-      "category": "regional",
-      "cached": true
+      "category": "regional"
     },
     {
       "id": "73eed571c5d1",
@@ -443,8 +442,7 @@
       "date": "2026-12-03",
       "url": "https://yu1srs.org.rs/yota-plan-za-decembar-2026/",
       "source": "SRS · Srbija",
-      "category": "regional",
-      "cached": true
+      "category": "regional"
     }
   ]
 }
