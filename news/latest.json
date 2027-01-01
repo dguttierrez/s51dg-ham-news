@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2027-01-01T14:53:52.343716+00:00",
+  "updated_utc": "2027-01-01T21:47:58.677274+00:00",
   "items": [
     {
       "id": "e07b26dd4592",
@@ -20,6 +20,42 @@
       "category": "tech"
     },
     {
+      "id": "3f3a9486098d",
+      "title": "Meshtastic Firmware 2.8.4.f14ced3 Beta",
+      "summary": "Warning New US nodes now default to the LongTurbo preset, not LongFast. This applies only when US is picked as the node's first region on the device screen. Nodes upgraded from 2.7, and regions set from the phone apps or the CLI, keep their current preset. LongTurbo and LongFast nodes cannot hear each other. To join an existing LongFast mesh, switch the preset back to LongFast. ( #11637 ) Caution This is the first Beta of 2.8, and upgrading from 2.7 changes how your node iden",
+      "date": "2027-01-01",
+      "url": "https://github.com/meshtastic/firmware/releases/tag/v2.8.4.f14ced3",
+      "source": "Meshtastic firmware",
+      "category": "digital"
+    },
+    {
+      "id": "3f1dca683258",
+      "title": "Hearing CW better from across the room",
+      "summary": "Perhaps someone on the Reflector knows the scientific expression for the following phenomenon… Earlier this afternoon I was in my home shack chasing SOTA. I was attempting to hear a weak CW activator on 20 Meters buried amongst a cacophony of signals. Some were calling him, some were calling a DX station on exactly the same frequency and one late arrival – God bless him – decided to call CQ atop the existing pile. Sitting at the desk, it was a mash of dits and dahs, beeps and",
+      "date": "2027-01-01",
+      "url": "https://reflector.sota.org.uk/t/hearing-cw-better-from-across-the-room/42550",
+      "source": "SOTA Reflector (skupnost)",
+      "category": "portable"
+    },
+    {
+      "id": "3293ae1b3038",
+      "title": "VU4DX – Andaman Islands",
+      "summary": "[NEWS UPDATE] – The stations and antennas for VU4DX, the DXpedition to the Andaman Islands (DXCC VU4, IOTA AS-001), are packed and ready to go. A courier company will collect the shipment on 2 January and fly it to the Andaman Islands. It weighs almost 400 kg, which is a very large load to send […] The post VU4DX – Andaman Islands first appeared on DX-World .",
+      "date": "2027-01-01",
+      "url": "https://www.dx-world.net/vu4dx-andaman-islands/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "b674a8e7c151",
+      "title": "Ham2K Portable Logger (PoLo)",
+      "summary": "Ham2K Portable Logger, known as PoLo, is an open-source mobile logging application created for amateur radio operators logging contacts on the go. Designed for simplicity, speed, and ease of use, ... - Listed in Software/Logging",
+      "date": "2027-01-01",
+      "url": "https://www.dxzone.com/dx37497/ham2k-portable-logger-polo-.html",
+      "source": "DXZone",
+      "category": "tech"
+    },
+    {
       "id": "e454add0a741",
       "title": "There is always one (or more)",
       "summary": "\"In Shropshire, several drivers became stranded on ice in Church Stretton after ignoring warnings of a road closure, police said. Officers were called to The Burway to assist with multiple vehicles that had become stuck and unable to move\". Image source,West Mercia Police Image caption, Some drivers ignored warnings and found themselves stranded on ice, West Mercia Police said This from local news, 1/01/2027. “The Burway” is a steep narrow winding road leading up onto the Lon",
@@ -29,22 +65,22 @@
       "category": "portable"
     },
     {
-      "id": "431520ae7e75",
-      "title": "V73JD – Marshall Islands",
-      "summary": "Pacific-traveller, Dareen VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group for a few weeks in January ’27. He may also be active at future dates from V7-land. QRV holiday-style as V73JD […] The post V73JD – Marshall Islands first appeared on DX-World .",
+      "id": "dc41d907ece6",
+      "title": "ZS7ANF – Antarctica",
+      "summary": "[INFO / VIDEO] – Since early December ’26, Oleg has been stationed at Wolf’s Fang Runway, Queen Maud Land, Antarctica. He’s generally active on 17 or 20m CW from there, and today via Oleg UA6GG (DX Trophy) he provided a video of his QTH and current weather conditions. [NOVEMBER 4, 2026] by Frank, F8DVD. Oleg […] The post ZS7ANF – Antarctica first appeared on DX-World .",
       "date": "2027-01-01",
-      "url": "https://www.dx-world.net/v73jd-marshall-islands/",
+      "url": "https://www.dx-world.net/zs7anf-antarctica/",
       "source": "DX-World",
       "category": "dx"
     },
     {
-      "id": "c445abaae325",
-      "title": "Some SOTA statistics in Italy",
-      "summary": "Good morning everyone, and Happy 2027! Using one of the various artificial intelligence agents available, I analyzed SOTA (Summits on the Air) statistics in Italy to prepare an article for “Radio Rivista,” the magazine of the Italian Amateur Radio Association. I have also created a few charts, which I’ve attached here: Sota activations for Years: My analysis begins with 2021; the previous year—marked by the spread of COVID—made mountain excursions difficult, though it did lea",
+      "id": "431520ae7e75",
+      "title": "V73JD – Marshall Islands",
+      "summary": "Pacific-traveller, Darren VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group for a few weeks in January ’27. He may also be active at future dates from V7-land. QRV holiday-style as V73JD […] The post V73JD – Marshall Islands first appeared on DX-World .",
       "date": "2027-01-01",
-      "url": "https://reflector.sota.org.uk/t/some-sota-statistics-in-italy/42547",
-      "source": "SOTA Reflector (skupnost)",
-      "category": "portable"
+      "url": "https://www.dx-world.net/v73jd-marshall-islands/",
+      "source": "DX-World",
+      "category": "dx"
     },
     {
       "id": "080b5effe023",
@@ -56,29 +92,11 @@
       "category": "dx"
     },
     {
-      "id": "39e69a1772b5",
-      "title": "UA4WHX/0 – Chukotka Peninsula",
-      "summary": "Since December 30, Vlad UA4WHX/0 has been QRV from the village of Uelen, Chukotka Peninsula (UA0/K). In actual fact the village is so far east it’s only 60 miles west of the US ! See the map. His grid is AP56CD, RDA is CK-08. Soundbite by 4U1A (RW3AH) The post UA4WHX/0 – Chukotka Peninsula first appeared on DX-World .",
+      "id": "c445abaae325",
+      "title": "Some SOTA statistics in Italy",
+      "summary": "Good morning everyone, and Happy 2027! Using one of the various artificial intelligence agents available, I analyzed SOTA (Summits on the Air) statistics in Italy to prepare an article for “Radio Rivista,” the magazine of the Italian Amateur Radio Association. I have also created a few charts, which I’ve attached here: Sota activations for Years: My analysis begins with 2021; the previous year—marked by the spread of COVID—made mountain excursions difficult, though it did lea",
       "date": "2027-01-01",
-      "url": "https://www.dx-world.net/ua4whx-0-chukotka-peninsula/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "3f2e4e7920de",
-      "title": "Happy New Year!",
-      "summary": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year, DX-World will continue to provide a global platform in publishing the very latest DX news […] The post Happy New Year! first appeared on DX-World .",
-      "date": "2027-01-01",
-      "url": "https://www.dx-world.net/happy-new-year-2026/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "6f5c60f05c55",
-      "title": "New Year 2027",
-      "summary": "Happy Year to all in SOTA. Jimmy M0HGY 1 post - 1 participant Read full topic",
-      "date": "2027-01-01",
-      "url": "https://reflector.sota.org.uk/t/new-year-2027/42546",
+      "url": "https://reflector.sota.org.uk/t/some-sota-statistics-in-italy/42547",
       "source": "SOTA Reflector (skupnost)",
       "category": "portable"
     },
@@ -108,15 +126,6 @@
       "url": "https://twiar.net/2026/12/31/via-the-rac-january-february-2027-etca-is-now-available/",
       "source": "This Week in Amateur Radio",
       "category": "international"
-    },
-    {
-      "id": "3f3a9486098d",
-      "title": "Meshtastic Firmware 2.8.4.f14ced3 Alpha",
-      "summary": "Warning New US nodes now default to the LongTurbo preset, not LongFast. This applies only when US is picked as the node's first region on the device screen. Nodes upgraded from 2.7, and regions set from the phone apps or the CLI, keep their current preset. LongTurbo and LongFast nodes cannot hear each other. To join an existing LongFast mesh, switch the preset back to LongFast. ( #11637 ) Caution This is the first Beta of 2.8, and upgrading from 2.7 changes how your node iden",
-      "date": "2026-12-31",
-      "url": "https://github.com/meshtastic/firmware/releases/tag/v2.8.4.f14ced3",
-      "source": "Meshtastic firmware",
-      "category": "digital"
     },
     {
       "id": "dc2b581fc1a6",
@@ -247,15 +256,6 @@
       "category": "dx"
     },
     {
-      "id": "c708e01b396d",
-      "title": "HamNexa - Ham Radio Exam Prep",
-      "summary": "HamNexa offers U.S. amateur radio exam preparation for iOS and Android, covering 1,431 pool questions across Technician, General, and Extra licenses. - Listed in Ham Radio/Exams/Exam Practice",
-      "date": "2026-12-29",
-      "url": "https://www.dxzone.com/dx37275/hamnexa-ham-radio-exam-prep.html",
-      "source": "DXZone",
-      "category": "tech"
-    },
-    {
       "id": "3d5ddd1a67af",
       "title": "Elektronička Skupština 18. 12. 2026. – zahvala i zaključak",
       "summary": "Zagreb, 28. prosinca 2026. Zastupnicima u Skupštini Hrvatskoga radioamaterskog saveza u povodu održanog elektroničkog zasjedanja Poštovani zastupnici u Skupštini... Objava Elektronička Skupština 18. 12. 2026. – zahvala i zaključak pojavila se prvi puta na Hrvatski Radioamaterski Savez .",
@@ -346,6 +346,15 @@
       "category": "international"
     },
     {
+      "id": "9fc1deb7a79d",
+      "title": "RSGB GB2RS News Bulletin for December 27th 2026",
+      "summary": "GB2RS News Sunday, the 27th of December 2026 The news headlines: Give back to the amateur radio community in 2027 Last chance to submit your RSGB AGM trophy nominations Develop your skills with the RSGB 2027 Construction Competition Give back to the amateur radio community in 2027 by becoming an RSGB Board Director. The Society is looking for members with the correct skills, experience and perspectives to stand in the upcoming elections. You may possess the necessary skills t",
+      "date": "2026-12-23",
+      "url": "https://gb2rs.podbean.com/e/rsgb-gb2rs-news-bulletin-for-december-27th-2026/",
+      "source": "RSGB",
+      "category": "international"
+    },
+    {
       "id": "f4d3223daa32",
       "title": "Portable Operating Insights—POTA Activations Above 20 Meters",
       "summary": "Hi everyone! This week let’s talk about activating on the higher bands. My default POTA activation usually involves rolling into a park, setting up on 20 or 40 meters, and […] The post Portable Operating Insights—POTA Activations Above 20 Meters appeared first on OnAllBands .",
@@ -399,15 +408,6 @@
       "url": "https://www.zrhb.org/2026/12/13/9adx-contest/",
       "source": "ZRHB · BiH",
       "category": "regional"
-    },
-    {
-      "id": "75f9d9a64105",
-      "title": "IARU IWS Newsletter November 2026",
-      "summary": "The IARU Intruder Watch Service (IARU IWS) Newsletter November 2026 is now available.Click on the link to read it!",
-      "date": "2026-12-13",
-      "url": "https://www.iaru-r1.org/2026/iaru-iws-newsletter-november-2026/",
-      "source": "IARU Region 1",
-      "category": "international"
     },
     {
       "id": "23020c0bf360",
