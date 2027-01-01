@@ -1,6 +1,87 @@
 {
-  "updated_utc": "2026-12-31T14:26:42.476413+00:00",
+  "updated_utc": "2027-01-01T14:53:52.343716+00:00",
   "items": [
+    {
+      "id": "e07b26dd4592",
+      "title": "BECOME A 2027 DX-WORLD SUPPORTER",
+      "summary": "2027 has dawned! Happy New Year to you all! Thanks as always for reading and trusting the #1 online FREE DX news source. It’s our 20th Birthday in April. That’s right, in the Easter of 2007 we started this DX news service. Almost everyday for those ~20 years, we’ve updated with the freshest of DX […] The post BECOME A 2027 DX-WORLD SUPPORTER first appeared on DX-World .",
+      "date": "2027-01-01",
+      "url": "https://www.dx-world.net/become-a-2027-dx-world-supporter/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "1e01ab4c001b",
+      "title": "YA-NEC NEC-2 Antenna Simulator",
+      "summary": "YA-NEC (Yet Another NEC) is a free NEC-2 wire antenna simulator created by Costantino Cerrotta, IC8TEM, available for Windows, Linux, and macOS. Built using C#, .NET 8, and Avalonia, its ... - Listed in Software/Antenna analysis",
+      "date": "2027-01-01",
+      "url": "https://www.dxzone.com/dx37494/ya-nec-nec-2-antenna-simulator.html",
+      "source": "DXZone",
+      "category": "tech"
+    },
+    {
+      "id": "e454add0a741",
+      "title": "There is always one (or more)",
+      "summary": "\"In Shropshire, several drivers became stranded on ice in Church Stretton after ignoring warnings of a road closure, police said. Officers were called to The Burway to assist with multiple vehicles that had become stuck and unable to move\". Image source,West Mercia Police Image caption, Some drivers ignored warnings and found themselves stranded on ice, West Mercia Police said This from local news, 1/01/2027. “The Burway” is a steep narrow winding road leading up onto the Lon",
+      "date": "2027-01-01",
+      "url": "https://reflector.sota.org.uk/t/there-is-always-one-or-more/42548",
+      "source": "SOTA Reflector (skupnost)",
+      "category": "portable"
+    },
+    {
+      "id": "431520ae7e75",
+      "title": "V73JD – Marshall Islands",
+      "summary": "Pacific-traveller, Dareen VK4MAP is soon off on his next adventure; this time to Delap Islet, Majuro Atoll, Marshall Islands before relocating to one or two additional islands within the OC-029 Ratak Islands IOTA Group for a few weeks in January ’27. He may also be active at future dates from V7-land. QRV holiday-style as V73JD […] The post V73JD – Marshall Islands first appeared on DX-World .",
+      "date": "2027-01-01",
+      "url": "https://www.dx-world.net/v73jd-marshall-islands/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "c445abaae325",
+      "title": "Some SOTA statistics in Italy",
+      "summary": "Good morning everyone, and Happy 2027! Using one of the various artificial intelligence agents available, I analyzed SOTA (Summits on the Air) statistics in Italy to prepare an article for “Radio Rivista,” the magazine of the Italian Amateur Radio Association. I have also created a few charts, which I’ve attached here: Sota activations for Years: My analysis begins with 2021; the previous year—marked by the spread of COVID—made mountain excursions difficult, though it did lea",
+      "date": "2027-01-01",
+      "url": "https://reflector.sota.org.uk/t/some-sota-statistics-in-italy/42547",
+      "source": "SOTA Reflector (skupnost)",
+      "category": "portable"
+    },
+    {
+      "id": "080b5effe023",
+      "title": "Pacific travels by OE3GEA",
+      "summary": "Gerhard, OE3GEA let’s us know of an exciting tour he will soon be embarking on. It’s a holiday trip taking in Fiji, Wallis & Futuna, northern Australia, Cocos (Keeling) Island and finally Christmas Island. From each entity he will be running CW (100w) into a wire dipole / out-backer. Dates and calls as follows: 26 Dec […] The post Pacific travels by OE3GEA first appeared on DX-World .",
+      "date": "2027-01-01",
+      "url": "https://www.dx-world.net/travels-by-oe3gea/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "39e69a1772b5",
+      "title": "UA4WHX/0 – Chukotka Peninsula",
+      "summary": "Since December 30, Vlad UA4WHX/0 has been QRV from the village of Uelen, Chukotka Peninsula (UA0/K). In actual fact the village is so far east it’s only 60 miles west of the US ! See the map. His grid is AP56CD, RDA is CK-08. Soundbite by 4U1A (RW3AH) The post UA4WHX/0 – Chukotka Peninsula first appeared on DX-World .",
+      "date": "2027-01-01",
+      "url": "https://www.dx-world.net/ua4whx-0-chukotka-peninsula/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "3f2e4e7920de",
+      "title": "Happy New Year!",
+      "summary": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year, DX-World will continue to provide a global platform in publishing the very latest DX news […] The post Happy New Year! first appeared on DX-World .",
+      "date": "2027-01-01",
+      "url": "https://www.dx-world.net/happy-new-year-2026/",
+      "source": "DX-World",
+      "category": "dx"
+    },
+    {
+      "id": "6f5c60f05c55",
+      "title": "New Year 2027",
+      "summary": "Happy Year to all in SOTA. Jimmy M0HGY 1 post - 1 participant Read full topic",
+      "date": "2027-01-01",
+      "url": "https://reflector.sota.org.uk/t/new-year-2027/42546",
+      "source": "SOTA Reflector (skupnost)",
+      "category": "portable"
+    },
     {
       "id": "b5b4d87b3b29",
       "title": "e-servisi HRS-a",
@@ -9,15 +90,6 @@
       "url": "https://www.hamradio.hr/e-servisi-hrs-a/",
       "source": "HRS · Hrvaška",
       "category": "regional"
-    },
-    {
-      "id": "3f2e4e7920de",
-      "title": "Happy New Year!",
-      "summary": "From east to west, as the New Year dawns, to all readers, contributors, donors and advertisers, a very Happy New Year to you. 2027 is shaping up to being another very exciting DX year ahead! Now in its 20th year, DX-World will continue to provide a global platform in publishing the very latest DX news […] The post Happy New Year! first appeared on DX-World .",
-      "date": "2026-12-31",
-      "url": "https://www.dx-world.net/happy-new-year-2026/",
-      "source": "DX-World",
-      "category": "dx"
     },
     {
       "id": "15d8b16c073d",
@@ -29,15 +101,6 @@
       "category": "tech"
     },
     {
-      "id": "dc2b581fc1a6",
-      "title": "PropCast In-Browser VOACAP HF Propagation Predictions",
-      "summary": "PropCast is a browser-based high frequency propagation prediction tool that executes the VOACAP 16.1207W engine locally. Tailored for amateur radio operators, it generates monthly circuit predictions and coverage maps based ... - Listed in Software/Propagation",
-      "date": "2026-12-31",
-      "url": "https://www.dxzone.com/dx37483/propcast-in-browser-voacap-hf-propagation-predictions.html",
-      "source": "DXZone",
-      "category": "dx"
-    },
-    {
       "id": "af45c93a22cc",
       "title": "via the RAC: January-February 2027 eTCA is now available",
       "summary": "January-February 2027 eTCA is now available Welcome to the January-February 2027 issue of The Canadian...",
@@ -47,67 +110,22 @@
       "category": "international"
     },
     {
-      "id": "b11f2d90dcc8",
-      "title": "Your SOTA Goals for 2027!",
-      "summary": "Let’s get the ball rolling for this then 2026 goals were for me: Get to 150 uniques - Done, and actually got 175 so not bad going, but I have used a lot of holiday to do SOTA activations so maybe my increase will not be so much next year Get mountain goat - Done, and my mountain goat day was pretty fun ticking over 1000 on my closest summit to home. Look at potential multi-day operations, with looking at camping overnight - Not done an overnight camp yet, but have done back t",
+      "id": "3f3a9486098d",
+      "title": "Meshtastic Firmware 2.8.4.f14ced3 Alpha",
+      "summary": "Warning New US nodes now default to the LongTurbo preset, not LongFast. This applies only when US is picked as the node's first region on the device screen. Nodes upgraded from 2.7, and regions set from the phone apps or the CLI, keep their current preset. LongTurbo and LongFast nodes cannot hear each other. To join an existing LongFast mesh, switch the preset back to LongFast. ( #11637 ) Caution This is the first Beta of 2.8, and upgrading from 2.7 changes how your node iden",
       "date": "2026-12-31",
-      "url": "https://reflector.sota.org.uk/t/your-sota-goals-for-2027/42542",
-      "source": "SOTA Reflector (skupnost)",
-      "category": "portable"
+      "url": "https://github.com/meshtastic/firmware/releases/tag/v2.8.4.f14ced3",
+      "source": "Meshtastic firmware",
+      "category": "digital"
     },
     {
-      "id": "8639bf78d6e5",
-      "title": "DX-WORLD Weekly Bulletin",
-      "summary": "[#695] The latest FREE NON-SUBSCRIPTION DX-World Weekly Bulletin written by Bjorn ON9CFG is available to download. Click below to get the newest edition which this week runs to 20 pages. Previous bulletins can all be found here. Please contact Bjorn with any updates or errors. DOWNLOAD THE LATEST BULLETIN ﻿﻿ The post DX-WORLD Weekly Bulletin first appeared on DX-World .",
+      "id": "dc2b581fc1a6",
+      "title": "PropCast In-Browser VOACAP HF Propagation Predictions",
+      "summary": "PropCast runs the VOACAP 16.1207W engine locally in the browser to model HF coverage maps, mode SNR thresholds, and real-time NOAA MUF skip zones. - Listed in Software/Propagation",
       "date": "2026-12-31",
-      "url": "https://www.dx-world.net/dx-world-weekly-bulletin-200/",
-      "source": "DX-World",
+      "url": "https://www.dxzone.com/dx37483/propcast-in-browser-voacap-hf-propagation-predictions.html",
+      "source": "DXZone",
       "category": "dx"
-    },
-    {
-      "id": "53640816a51a",
-      "title": "Samuel EA4AWF x 1 MG",
-      "summary": "Our friend Samuel has reached his first “Mountain Goat” (MG) status through enthusiastic dedication and hard work, combining HF activations with highly successful participation in the SOTA Challenge on VHF and UHF. Congratulations on this achievement! We look forward to many more QSOs and S2S (summit-to-summit) contacts. 73/88 EA4DOS Elena EA4DON Alex Nuestro amigo Samuel alcanza su primer MG con entusiasta dedicacion y esfuerzo, combinando activaciones en HF y participando c",
-      "date": "2026-12-31",
-      "url": "https://reflector.sota.org.uk/t/samuel-ea4awf-x-1-mg/42541",
-      "source": "SOTA Reflector (skupnost)",
-      "category": "portable"
-    },
-    {
-      "id": "f5193914d483",
-      "title": "A52P – Bhutan",
-      "summary": "[INFO] – Janusz has received a copy of the A52P license where 80m and 60m are included, so if there is enough place for antennas he will spend some time on lower bands, too. [DECEMBER 16] – Due to excess baggage restrictions and available space in the QTH, reports Janusz SP9FIH, that he won’t be […] The post A52P – Bhutan first appeared on DX-World .",
-      "date": "2026-12-31",
-      "url": "https://www.dx-world.net/a52p-bhutan/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "e6087868f4ad",
-      "title": "S79/OL1T – Seychelles",
-      "summary": "[INFO] – Over 200 QSOs were made on 160m yesterday, reports David, OK6DJ. Tonight (local) they will try 80m. Pics by OK6DJ showing the 80/160m vertical. [DECEMBER 29] It’s day 2 of the S79/OL1T Seychelles DXpedition and the team has been busy setting up more antennas. Pictures as always credit to OK6DJ. [DECEMBER 28] All […] The post S79/OL1T – Seychelles first appeared on DX-World .",
-      "date": "2026-12-31",
-      "url": "https://www.dx-world.net/s79-ol1t-seychelles/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "3293ae1b3038",
-      "title": "VU4DX – Andaman Islands",
-      "summary": "[REFRESH] – The VU4DX team is proud to announce that the Northern California DX Foundation (NCDXF) is the prime sponsor of VU4DX, the DXpedition to the Andaman Islands (DXCC VU4, IOTA AS-001) from January 9 to 17, 2027. The NCDXF Board has approved US$1,000 for the DXpedition and US$4,000 for our four young operators – […] The post VU4DX – Andaman Islands first appeared on DX-World .",
-      "date": "2026-12-31",
-      "url": "https://www.dx-world.net/vu4dx-andaman-islands/",
-      "source": "DX-World",
-      "category": "dx"
-    },
-    {
-      "id": "f99f93f6afd2",
-      "title": "Looking for a SOTA Challenge in 2027?",
-      "summary": "Try SOTA Badges! In 2026, I decided (as many of us do) to embark on a personal challenge. I was spurred on by the re-vamped database and all the nice and new badges, complete with icons and hover over descriptions. The challenge has taken me some interesting places, made me try new and different stuff, and erm…spend some money on new kit. Alex @GM5ALX helpfully jumped on the band wagon, so many of our badges were earned jointly via summit to summit calls, which unlocked a loa",
-      "date": "2026-12-31",
-      "url": "https://reflector.sota.org.uk/t/looking-for-a-sota-challenge-in-2027/42539",
-      "source": "SOTA Reflector (skupnost)",
-      "category": "portable"
     },
     {
       "date": "2026-12-30",
@@ -175,15 +193,6 @@
       "category": "satellites"
     },
     {
-      "id": "0c834eb08d1c",
-      "title": "IonoSpotter at OK1HRA in JO60",
-      "summary": "Live multi-band SDR spotter at OK1HRA in JO60 decoding CW, digital modes, and WSPR across seven bands with real-time mapping and telemetry. - Listed in Internet and Radio/WebSDR",
-      "date": "2026-12-30",
-      "url": "https://www.dxzone.com/dx37470/ionospotter-at-ok1hra-in-jo60.html",
-      "source": "DXZone",
-      "category": "tech"
-    },
-    {
       "id": "00e201083e40",
       "title": "via Amateur Radio Daily: Zarescope is a Free RTL-SDR Receiver App for the Mac",
       "summary": "The following is a message from Zarescope: Zarescope is a free RTL-SDR receiver app for...",
@@ -211,6 +220,15 @@
       "category": "international"
     },
     {
+      "id": "0c834eb08d1c",
+      "title": "IonoSpotter at OK1HRA in JO60",
+      "summary": "Live multi-band SDR spotter at OK1HRA in JO60 decoding CW, digital modes, and WSPR across seven bands with real-time mapping and telemetry. - Listed in Internet and Radio/WebSDR",
+      "date": "2026-12-30",
+      "url": "https://www.dxzone.com/dx37470/ionospotter-at-ok1hra-in-jo60.html",
+      "source": "DXZone",
+      "category": "tech"
+    },
+    {
       "id": "325b0f6384ea",
       "title": "Youth Insights—How to Handle Amateur Radio Burnout",
       "summary": "During my high school years, my ham radio desk functioned primarily as a homework desk. Before I knew it, my radio and key were covered with a layer of homework-induced […] The post Youth Insights—How to Handle Amateur Radio Burnout appeared first on OnAllBands .",
@@ -236,15 +254,6 @@
       "url": "https://www.dxzone.com/dx37275/hamnexa-ham-radio-exam-prep.html",
       "source": "DXZone",
       "category": "tech"
-    },
-    {
-      "id": "8b5d97d243d9",
-      "title": "WINTER SWL CONTEST 2027",
-      "summary": "Rules and guidelines for the Winter SWL Contest organized by F0DUW, covering 160m through 40m reception across CW, SSB, and FT8 modes. - Listed in DX Resources/Contest/Contest Rules",
-      "date": "2026-12-29",
-      "url": "https://www.dxzone.com/dx37313/winter-swl-contest-2027.html",
-      "source": "DXZone",
-      "category": "contests"
     },
     {
       "id": "3d5ddd1a67af",
@@ -299,15 +308,6 @@
       "url": "https://www.amsat.org/ans-361-amsat-news-service-weekly-bulletins/",
       "source": "AMSAT",
       "category": "satellites"
-    },
-    {
-      "id": "1de59778a17c",
-      "title": "Meshtastic Firmware 2.8.4.518d1da Alpha",
-      "summary": "Warning New US nodes now default to the LongTurbo preset, not LongFast. This applies only when US is picked as the node's first region on the device screen. Nodes upgraded from 2.7, and regions set from the phone apps or the CLI, keep their current preset. LongTurbo and LongFast nodes cannot hear each other. To join an existing LongFast mesh, switch the preset back to LongFast. ( #11637 ) Caution This is the first Beta of 2.8, and upgrading from 2.7 changes how your node iden",
-      "date": "2026-12-27",
-      "url": "https://github.com/meshtastic/firmware/releases/tag/v2.8.4.518d1da",
-      "source": "Meshtastic firmware",
-      "category": "digital"
     },
     {
       "id": "32abbb03642f",
@@ -388,7 +388,8 @@
       "date": "2026-12-14",
       "url": "https://yu1srs.org.rs/pomoc-za-nastradale-u-baricu/",
       "source": "SRS · Srbija",
-      "category": "regional"
+      "category": "regional",
+      "cached": true
     },
     {
       "id": "73eed571c5d1",
@@ -442,7 +443,8 @@
       "date": "2026-12-03",
       "url": "https://yu1srs.org.rs/yota-plan-za-decembar-2026/",
       "source": "SRS · Srbija",
-      "category": "regional"
+      "category": "regional",
+      "cached": true
     }
   ]
 }
