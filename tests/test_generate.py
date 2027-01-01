@@ -201,7 +201,7 @@ class LocalNewsTests(unittest.TestCase):
                                           "summary":"Opis"}], bozo=False)
         with patch.object(generate, "SOURCES", {"AMSAT":"a", "ARRL":"b"}), \
              patch.object(generate, "fetch_feed", side_effect=[OSError("offline"), parsed]):
-            result = generate.collect([old])
+            result = generate.collect([old], today=NOW.date())
         self.assertEqual(len(result), 2)
         cached = next(i for i in result if i["source"] == "AMSAT")
         fresh = next(i for i in result if i["source"] == "ARRL")
@@ -214,6 +214,7 @@ class LocalNewsTests(unittest.TestCase):
         self.build(rss=[old])
         with patch.object(generate, "ROOT", self.root), \
              patch.object(generate, "fetch_feed", side_effect=TimeoutError("timeout")), \
+             patch.object(generate, "sleep"), \
              patch.dict(os.environ, {"WEEKLY":"1", "OPENAI_API_KEY":""}):
             generate.main(NOW)
         data = json.loads((self.root / "news/latest.json").read_text())
