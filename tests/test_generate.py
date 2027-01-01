@@ -47,10 +47,8 @@ class LocalNewsTests(unittest.TestCase):
         items = [RSS.copy()] if rss is None else rss
         with patch.object(generate, "ROOT", self.root), \
              patch.object(generate, "collect", return_value=items), \
-             patch.object(generate, "translate", side_effect=lambda x: x) as translate, \
              patch.dict(os.environ, {"WEEKLY": weekly}):
             generate.main(now)
-            translate.assert_called_once_with(items)
         return json.loads((self.root / "news/latest.json").read_text())
 
     def test_rss_limit_does_not_evict_local_article(self):
@@ -59,7 +57,7 @@ class LocalNewsTests(unittest.TestCase):
         self.assertEqual(len(items), 36)
         self.assertEqual(items[0]["id"], "local-test-novica")
 
-    def test_daily_build_translation_and_relative_links(self):
+    def test_daily_build_and_relative_links(self):
         data = self.build()
         local = data["items"][0]
         self.assertEqual(local["title"], ARTICLE["title"])
@@ -215,7 +213,7 @@ class LocalNewsTests(unittest.TestCase):
         with patch.object(generate, "ROOT", self.root), \
              patch.object(generate, "fetch_feed", side_effect=TimeoutError("timeout")), \
              patch.object(generate, "sleep"), \
-             patch.dict(os.environ, {"WEEKLY":"1", "OPENAI_API_KEY":""}):
+             patch.dict(os.environ, {"WEEKLY":"1"}):
             generate.main(NOW)
         data = json.loads((self.root / "news/latest.json").read_text())
         self.assertEqual(len(data["items"]), 2)
@@ -223,10 +221,9 @@ class LocalNewsTests(unittest.TestCase):
         self.assertTrue(data["items"][1]["cached"])
         self.assertTrue((self.root / "archive/2026-12-30.html").exists())
 
-    def test_no_rss_or_openai_still_creates_local_pages(self):
+    def test_no_rss_still_creates_local_pages(self):
         with patch.object(generate, "ROOT", self.root), \
              patch.object(generate, "collect", side_effect=OSError("offline")), \
-             patch.object(generate, "translate", side_effect=RuntimeError("offline")), \
              patch.dict(os.environ, {"WEEKLY":"1"}):
             generate.main(NOW)
         data = json.loads((self.root / "news/latest.json").read_text())
@@ -234,17 +231,23 @@ class LocalNewsTests(unittest.TestCase):
         self.assertTrue((self.root / "archive/2026-12-30.html").exists())
         self.assertTrue((self.root / "news/index.html").exists())
 
-    def test_cached_items_skip_openai_and_constructor_failure_is_safe(self):
-        from unittest.mock import Mock
-        constructor = Mock(side_effect=RuntimeError("unavailable"))
-        cached = {**RSS, "cached": True}
-        fresh = RSS.copy()
-        with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=constructor)}), \
-             patch.dict(os.environ, {"OPENAI_API_KEY":"test"}):
-            self.assertEqual(generate.translate([cached]), [cached])
-            constructor.assert_not_called()
-            self.assertEqual(generate.translate([fresh]), [fresh])
-            constructor.assert_called_once_with(timeout=30, max_retries=1)
+    def test_cached_items_preserve_original_language(self):
+        old = {**RSS, "source": "SRS · Srbija", "title": "Nove radio-amaterske vesti",
+               "summary": "Objavljen je novi broj biltena."}
+        self.build(rss=[old])
+        with patch.object(generate, "SOURCES", {"SRS · Srbija": "https://example.org/feed"}), \
+             patch.object(generate, "fetch_feed", side_effect=TimeoutError("timeout")), \
+             patch.object(generate, "sleep"), \
+             patch.object(generate, "ROOT", self.root):
+            generate.main(NOW)
+        data = json.loads((self.root / "news/latest.json").read_text())
+        cached = next(i for i in data["items"] if i["source"] == old["source"])
+        self.assertTrue(cached["cached"])
+        for field in ("title", "summary", "url"):
+            self.assertEqual(cached[field], old[field])
+        home = (self.root / "index.html").read_text()
+        self.assertIn(old["title"], home)
+        self.assertIn(old["summary"], home)
 
     def test_fetch_feed_uses_timeout_and_response_size_limit(self):
         from unittest.mock import MagicMock, Mock
@@ -267,24 +270,32 @@ class LocalNewsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate.fetch_feed("https://example.org/feed")
 
-    def test_successful_translation_only_sends_fresh_items(self):
-        from unittest.mock import MagicMock
-        client = MagicMock()
-        client.chat.completions.create.return_value = SimpleNamespace(choices=[
-            SimpleNamespace(message=SimpleNamespace(content=json.dumps({"items":[
-                {"id":"abc123","title_sl":"Prevedeno","summary_sl":"Opis"}
-            ]})))
-        ])
-        constructor = MagicMock(return_value=client)
-        cached = {**RSS, "id":"old", "cached":True}
-        fresh = RSS.copy()
-        with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=constructor)}), \
-             patch.dict(os.environ, {"OPENAI_API_KEY":"test"}):
-            result = generate.translate([cached, fresh])
-        payload = json.loads(client.chat.completions.create.call_args.kwargs["messages"][1]["content"])
-        self.assertEqual([item["id"] for item in payload], ["abc123"])
-        self.assertEqual(result[0]["title"], RSS["title"])
-        self.assertEqual(result[1]["title"], "Prevedeno")
+    def test_foreign_rss_preserves_source_language_in_json_and_html(self):
+        fixtures = {
+            "ARRL": ("New amateur radio bulletin", "A new edition is available."),
+            "SRS · Srbija": ("Nove vesti radio-amatera", "Objavljen je novi bilten."),
+            "HRS · Hrvaška": ("Nove radioamaterske vijesti", "Objavljen je novi bilten."),
+            "ZRS": ("Radioamaterske novice", "Objavljen je nov bilten."),
+        }
+        def fetch(url):
+            source = next(s for s, u in generate.SOURCES.items() if u == url)
+            title, summary = fixtures[source]
+            return SimpleNamespace(entries=[{"title": title, "summary": summary,
+                                  "link": url + "news",
+                                  "published_parsed": (2026, 12, 30, 0, 0, 0)}], bozo=False)
+        sources = {source: generate.SOURCES[source] for source in fixtures}
+        with patch.object(generate, "SOURCES", sources), \
+             patch.object(generate, "fetch_feed", side_effect=fetch), \
+             patch.object(generate, "ROOT", self.root):
+            generate.main(NOW)
+        data = json.loads((self.root / "news/latest.json").read_text())
+        home = (self.root / "index.html").read_text()
+        for source, (title, summary) in fixtures.items():
+            item = next(i for i in data["items"] if i["source"] == source)
+            self.assertEqual((item["title"], item["summary"]), (title, summary))
+            self.assertIn(title, home)
+            self.assertIn(summary, home)
+        self.assertIn(fixtures["ZRS"][0], (self.root / "news/index.html").read_text())
 
     def test_previous_cache_excludes_editorial_and_invalid_urls(self):
         path = self.root / "news/latest.json"
@@ -358,14 +369,18 @@ class LocalNewsTests(unittest.TestCase):
         self.build(rss=[])
         self.assertEqual(old_archive.read_text(), old)
 
-    def test_zrs_not_translated(self):
+    def test_generation_ignores_legacy_openai_key(self):
         from unittest.mock import Mock
-        constructor = Mock()
-        item = {**RSS, "source": "ZRS"}
+        constructor = Mock(side_effect=AssertionError("API must not be used"))
+        original = {**RSS, "source": "RSGB", "title": "News in English",
+                    "summary": "Original description."}
         with patch.dict(sys.modules, {"openai": SimpleNamespace(OpenAI=constructor)}), \
-             patch.dict(os.environ, {"OPENAI_API_KEY": "test"}):
-            self.assertEqual(generate.translate([item]), [item])
-            constructor.assert_not_called()
+             patch.dict(os.environ, {"OPENAI_API_KEY": "unused-test-key", "OPENAI_MODEL": "unused-model"}):
+            result = self.build(rss=[original])
+        constructor.assert_not_called()
+        item = next(i for i in result["items"] if i["source"] == "RSGB")
+        self.assertEqual((item["title"], item["summary"]),
+                         (original["title"], original["summary"]))
 
     def test_regional_sources_and_syndication_filters(self):
         original = {**RSS, "title": "New FCC License Fees", "source": "ARRL"}

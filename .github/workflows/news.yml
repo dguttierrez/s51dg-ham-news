@@ -28,8 +28,6 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Generate static site
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          OPENAI_MODEL: gpt-4.1-mini
           WEEKLY: ${{ ((github.event_name == 'schedule' && github.event.schedule == '30 7 * * 6') || (github.event_name == 'workflow_dispatch' && inputs.weekly)) && '1' || '0' }}
         run: python scripts/generate.py
       - name: Commit generated pages
