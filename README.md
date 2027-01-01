@@ -92,7 +92,27 @@ RSS zahteve imajo 15-sekundni omrežni timeout in omejitev velikosti 5 MiB.
 njegove zadnje znane zapise iz prejšnjega `news/latest.json` (če obstajajo),
 jih označi z `cached: true` in ne prevaja znova. Če vir ponovno deluje,
 se nadomestijo z novimi zapisi. Delno berljiv RSS lahko še vedno prispeva
-uporabne novice. Ob napaki OpenAI se uporabijo izvirni RSS naslovi in
+uporabne novice.
+
+Za RSGB in SRS velja naslednja strategija (HTTPS in preverjanje TLS ostaneta
+nespremenjena; dodatnih knjižnic ne potrebujemo):
+- RSGB: najprej uradni pisni RSS. Ob izpadu ali neuporabnem odgovoru poskusi
+  uradni [GB2RS podcast](https://rsgb.org/main/gb2rs/gb2rs-podcast/) na
+  neodvisnem gostitelju: `https://feed.podbean.com/gb2rs/feed.xml`.
+  Vključi največ en najnovejši datiran bilten, star največ 30 dni, in ohrani
+  prejšnje pisne članke kot predpomnjene. Uspešen pisni RSS ponovno prevzame
+  prednost. Podcast ni namenski vir Contest News.
+- RSGB Contest News in SRS: pri omrežnem timeoutu ponovi isto zahtevo
+  največ enkrat po 2 sekundah; pri napaki certifikata ali drugih napakah
+  ne ponavlja. Če ne uspe, ohrani zadnje znane novice, če so še primerne.
+  Naslova z `www` preusmerita na prvotni gostitelj in nista neodvisna rezerva.
+  Ločeni uradni strani RSGB Contest Committee in SRS RadioSport nista
+  vključeni kot nadomestilo: za prvo ni potrjen ustrezen RSS, druga pa je
+  ob preverjanju 1. 1. 2027 vrnila le tekmovalno novico iz decembra 2025.
+  Za ta vira ne uporabljamo neuradnih agregatorjev pod uradnim imenom.
+
+Dnevniki ločijo uspeh primarnega vira, uspeh rezervnega vira, ponovni poskus
+in uporabo predpomnjenih zapisov. Ob napaki OpenAI se uporabijo izvirni RSS naslovi in
 povzetki. Slovenski prispevki se generirajo tudi, če ni nobenega delujočega
 RSS vira ali OpenAI API-ja. Neveljaven uredniški JSON ostaja razlog za
 ustavitev generatorja, da se ne objavijo nepopolni podatki.

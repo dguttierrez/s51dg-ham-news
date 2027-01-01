@@ -3,6 +3,8 @@
 import os, html, json, re, hashlib
 from datetime import date, datetime, timezone
 from pathlib import Path
+from time import sleep
+from urllib.error import URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
@@ -30,7 +32,17 @@ SOURCES = {
     "ARISS": "https://www.ariss.org/press-releases/feed",
     "SOTA Reflector (skupnost)": "https://reflector.sota.org.uk/latest.rss",
 }
-FEED_FALLBACKS = {"ARRL": ("https://www.arrl.org/arrl.rss",)}
+# RSGB officially links to GB2RS on Podbean, hosted independently of rsgb.org.
+# Use the canonical podcast feed only for general RSGB news, never Contest News.
+RSGB_PODCAST_FEED = "https://feed.podbean.com/gb2rs/feed.xml"
+FEED_FALLBACKS = {
+    "ARRL": ("https://www.arrl.org/arrl.rss",),
+    "RSGB": (RSGB_PODCAST_FEED,),
+}
+# The www aliases redirect to the original hosts, so they are not failovers.
+# Retry only transient timeouts on sources without an independent RSS fallback.
+TIMEOUT_RETRY_SOURCES = {"SRS · Srbija", "RSGB Contest News"}
+TIMEOUT_RETRY_DELAY = 2
 SLOVENIAN_SOURCES = {"ZRS", "ZRS dogodki"}
 REGIONAL_SOURCES = {"HRS · Hrvaška", "SRS · Srbija", "ZRHB · BiH"}
 CATEGORIES = {
@@ -204,39 +216,89 @@ def previous_rss(path):
     return result
 
 
+def fetch_with_timeout_retry(source, endpoint, retry=False):
+    """Retry a transient urllib/socket timeout once, never certificate errors."""
+    try:
+        return fetch_feed(endpoint)
+    except (TimeoutError, URLError) as error:
+        reason = error.reason if isinstance(error, URLError) else error
+        if not retry or not isinstance(reason, TimeoutError):
+            raise
+        print(f"Warning: RSS {source} ({endpoint}) timed out; retrying once "
+              f"in {TIMEOUT_RETRY_DELAY}s: {error}")
+        sleep(TIMEOUT_RETRY_DELAY)
+        return fetch_feed(endpoint)
+
+
+def feed_items(parsed, source):
+    fresh = []
+    for entry in parsed.entries[:60]:
+        url = publication_url(str(entry.get("link", "")).strip(), source)
+        if not url:
+            continue
+        try:
+            timestamp = entry.get("published_parsed") or entry.get("updated_parsed")
+            published = datetime(*timestamp[:6], tzinfo=timezone.utc).strftime("%Y-%m-%d") if timestamp else ""
+            title = clean(entry.get("title"))[:190]
+            if title:
+                fresh.append({"id": hashlib.sha256(url.encode()).hexdigest()[:12],
+                              "title": title, "summary": clean(entry.get("summary"))[:480],
+                              "date": published, "url": url, "source": source})
+        except (TypeError, ValueError, OverflowError) as error:
+            print(f"Warning: invalid RSS entry from {source}: {error}")
+    return fresh
+
+
+def is_gb2rs_episode(item):
+    url = urlparse(item["url"])
+    return url.hostname == "gb2rs.podbean.com" and url.path.startswith("/e/")
+
+
+def latest_gb2rs_bulletin(entries, today):
+    # A weekly bulletin is not equivalent to individual articles. Accept a
+    # dated, current episode from the official podcast, at most one per issue.
+    candidates = [item for item in entries
+                  if is_gb2rs_episode(item) and item["date"]
+                  and 0 <= (today - date.fromisoformat(item["date"])).days <= MAX_AGE_DAYS]
+    return [max(candidates, key=lambda item: item["date"])] if candidates else []
+
+
 def collect(previous=(), today=None):
     today = today or datetime.now(timezone.utc).date()
     items = []
     for source, feed in SOURCES.items():
         fresh = []
+        cached = [{**item, "cached": True} for item in previous
+                  if item["source"] == source]
         for endpoint in (feed, *FEED_FALLBACKS.get(source, ())):
             try:
-                parsed = fetch_feed(endpoint)
-                for entry in parsed.entries[:60]:
-                    url = publication_url(str(entry.get("link", "")).strip(), source)
-                    if not url:
-                        continue
-                    try:
-                        timestamp = entry.get("published_parsed") or entry.get("updated_parsed")
-                        published = datetime(*timestamp[:6], tzinfo=timezone.utc).strftime("%Y-%m-%d") if timestamp else ""
-                        title = clean(entry.get("title"))[:190]
-                        if title:
-                            fresh.append({"id": hashlib.sha256(url.encode()).hexdigest()[:12],
-                                          "title": title, "summary": clean(entry.get("summary"))[:480],
-                                          "date": published, "url": url, "source": source})
-                    except (TypeError, ValueError, OverflowError) as error:
-                        print(f"Warning: invalid RSS entry from {source}: {error}")
-                if not fresh:
+                parsed = fetch_with_timeout_retry(
+                    source, endpoint,
+                    retry=endpoint == feed and source in TIMEOUT_RETRY_SOURCES,
+                )
+                candidate = feed_items(parsed, source)
+                podcast = source == "RSGB" and endpoint == RSGB_PODCAST_FEED
+                if podcast:
+                    candidate = latest_gb2rs_bulletin(candidate, today)
+                if not candidate:
                     raise ValueError("no usable RSS entries")
                 if getattr(parsed, "bozo", False):
                     print(f"Warning: RSS {source} partially parsed; using usable entries")
-                print(f"RSS {source}: {len(fresh)} usable entries")
+                if endpoint != feed:
+                    print(f"RSS {source}: fallback {endpoint}: {len(candidate)} usable entries")
+                else:
+                    print(f"RSS {source}: {len(candidate)} usable entries")
+                fresh = candidate
+                if podcast:
+                    # Keep last known text articles while the main feed is down.
+                    # Replace any previous podcast bulletin with the latest one.
+                    fresh.extend(item for item in cached if not is_gb2rs_episode(item))
                 break
             except Exception as error:
                 print(f"Warning: RSS {source} ({endpoint}) unavailable: {error}")
         if not fresh:
-            fresh = [{**item, "cached": True} for item in previous
-                     if item["source"] == source]
+            fresh = cached
+            print(f"RSS {source}: cache fallback ({len(cached)} previous entries before age/limit filters)")
         items.extend(fresh)
     return select_rss(items, today)
 
